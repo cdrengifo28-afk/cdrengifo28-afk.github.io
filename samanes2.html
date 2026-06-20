@@ -1,0 +1,3672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Los Samanes | Facturación de Condominio</title>
+  <!-- Google Fonts: Inter para máxima legibilidad -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght=14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome para íconos fluidos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary-deep: #0a2f44;
+      --primary: #1e4a76;
+      --primary-light: #eef3fc;
+      --primary-soft: #d4e4f5;
+      --accent: #2c7da0;
+      --accent-hover: #1e5a75;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 10px rgba(0, 32, 64, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 30, 60, 0.1);
+      --radius-card: 24px;
+      --radius-input: 14px;
+      --text-gray: #5a6874;
+      --error-color: #d32f2f;
+      --success-color: #2e7d32;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #eef5fc 0%, #d9e6f5 100%);
+      color: #0a2b3e;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html { font-size: 16px; transition: font-size 0.2s ease; scroll-behavior: smooth; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; width: 100%; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 32, 64, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.8rem 0;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+      width: 46px; height: 46px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.6rem;
+      box-shadow: 0 4px 10px rgba(30, 74, 118, 0.3);
+    }
+
+    .logo-text h1 {
+      font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(120deg, #0a2f44, #1e6b9b);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .logo-text span { 
+      font-size: 0.75rem; font-weight: 600; color: #2c7da0; 
+      background: var(--primary-light); padding: 0.15rem 0.6rem; border-radius: 40px; 
+    }
+
+    .nav-menu { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+    
+    .nav-menu a {
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      padding: 0.6rem 1.2rem; border-radius: 40px;
+      color: var(--primary-deep); background: transparent;
+      cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center;
+    }
+
+    .nav-menu a i { margin-right: 8px; }
+    .nav-menu a:hover, .nav-menu a.active { 
+      background: var(--primary-light); 
+      color: var(--primary); 
+      transform: translateY(-2px); 
+    }
+
+    .font-controls-fixed {
+      position: fixed; bottom: 28px; right: 28px;
+      display: flex; gap: 12px;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      padding: 8px 16px; border-radius: 60px;
+      box-shadow: 0 8px 25px rgba(0, 32, 64, 0.15);
+      z-index: 1000; border: 1px solid rgba(30, 74, 118, 0.15);
+    }
+
+    .font-btn {
+      background: #eef3fc; border: none;
+      width: 40px; height: 40px; border-radius: 50%;
+      cursor: pointer; color: #1e4a76; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .font-btn:hover { background: #1e4a76; color: white; transform: scale(1.05); }
+
+    .view { transition: opacity 0.25s ease-in-out; }
+    .hidden { display: none !important; }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-md);
+      max-width: 1000px;
+      margin: 1rem auto 2.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(30, 74, 118, 0.08);
+      transition: max-width 0.3s ease;
+    }
+
+    .tabs { display: flex; background: #f0f6fc; border-bottom: 2px solid var(--primary-soft); }
+    
+    .tab-btn {
+      flex: 1; padding: 1.2rem; border: none; background: transparent;
+      font-weight: 700; font-size: 1rem; color: var(--text-gray);
+      cursor: pointer; transition: all 0.2s;
+    }
+    
+    .tab-btn.active {
+      color: var(--primary);
+      background: white;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .wizard-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 2rem;
+      padding: 0 1rem;
+    }
+
+    .wizard-steps::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 2px;
+      background: #e1e8ed;
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+
+    .wizard-step-indicator {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #e1e8ed;
+      color: var(--text-gray);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s;
+    }
+
+    .wizard-step-indicator.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 0 0 6px var(--primary-light);
+    }
+
+    .wizard-step-indicator.completed {
+      background: var(--success-color);
+      color: white;
+    }
+
+    .form-step-panel {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+    .form-group { margin-bottom: 0.8rem; position: relative; }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--primary-deep);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i.field-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-gray);
+      transition: color 0.2s;
+    }
+
+    input, select { 
+      width: 100%; 
+      padding: 0.7rem 1rem 0.7rem 2.5rem; 
+      border-radius: var(--radius-input); 
+      border: 1.5px solid #cbdde9; 
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--primary-deep);
+      background-color: #fafcfe;
+      transition: all 0.25s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: white;
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .form-group.success-validated input {
+      border-color: var(--success-color);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232e7d32' width='18px' height='18px'%3E%3Cpath d='M0 0h24v24H0V0z' fill='none'/%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: calc(100% - 14px) center;
+      padding-right: 2.5rem;
+    }
+
+    .form-group.error-validated input {
+      border-color: var(--error-color);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d32f2f' width='18px' height='18px'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: calc(100% - 14px) center;
+      padding-right: 2.5rem;
+    }
+
+    .form-feedback-text {
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+    .form-feedback-text.error { color: var(--error-color); }
+    .form-feedback-text.success { color: var(--success-color); }
+
+    .password-wrapper { position: relative; width: 100%; }
+    
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--primary);
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      z-index: 10;
+    }
+
+    .strength-meter-container {
+      margin-top: 0.5rem;
+    }
+    .strength-bar {
+      height: 4px;
+      width: 100%;
+      background-color: #e1e8ed;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+    }
+    .strength-progress {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .strength-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary { 
+      background: var(--primary); 
+      color: white; 
+      border: none; 
+      padding: 0.8rem 1.6rem; 
+      border-radius: 40px; 
+      cursor: pointer; 
+      font-weight: 600; 
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) { 
+      background: var(--primary-deep); 
+      transform: translateY(-2px); 
+      box-shadow: 0 4px 12px rgba(10, 47, 68, 0.25);
+    }
+
+    .btn-primary:disabled {
+      background-color: #a0b0c0;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline { 
+      background: transparent; 
+      border: 1.5px solid var(--primary); 
+      color: var(--primary);
+      padding: 0.8rem 1.6rem; 
+      border-radius: 40px; 
+      cursor: pointer; 
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .flex-row { display: flex; gap: 0.5rem; align-items: stretch; }
+    
+    .inline-verify { 
+      width: auto; 
+      padding: 0 1.2rem; 
+      background: var(--primary); 
+      color: white; 
+      border-radius: var(--radius-input); 
+      cursor: pointer; 
+      border: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .inline-verify:hover { background: var(--primary-deep); }
+
+    .password-requirements { font-size: 0.75rem; color: var(--text-gray); margin-top: 0.25rem; line-height: 1.3; }
+
+    .dashboard-header {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(30, 74, 118, 0.08);
+    }
+
+    .payment-section {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      padding: 2rem;
+      border: 1px solid rgba(30, 74, 118, 0.08);
+    }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin: 1.2rem 0;
+    }
+
+    .method-btn {
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: 1.5px solid #cbdde9;
+      background: #fafcfe;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary-deep);
+      transition: all 0.2s;
+    }
+
+    .method-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-deep);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .table-wrapper {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      border: 1px solid rgba(30, 74, 118, 0.08);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background-color: var(--primary-light); padding: 1rem 1.2rem; font-weight: 700; color: var(--primary-deep); font-size: 0.9rem; }
+    td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--primary-soft); font-size: 0.95rem; }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .status-badge.paid { background-color: #e0f2e9; color: var(--success-color); }
+    .status-badge.pending { background-color: #ffe6e5; color: var(--error-color); }
+    .status-badge.review { background-color: #e0f2fe; color: #0369a1; }
+
+    .message { padding: 0.8rem 1.2rem; border-radius: var(--radius-input); margin-top: 0.75rem; text-align: center; font-weight: 600; font-size: 0.9rem; }
+    .error { background: #ffe6e5; color: #b91c1c; border-left: 4px solid #b91c1c; }
+    .success { background: #e0f2e9; color: #166534; border-left: 4px solid #166534; }
+
+    .forgot-link { color: var(--primary); text-decoration: underline; cursor: pointer; font-size: 0.85rem; margin-top: 0.75rem; display: inline-block; font-weight: 600; }
+    .forgot-link:hover { color: var(--primary-deep); }
+
+    .slider-dots .dot {
+      width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.5); cursor: pointer; transition: 0.3s;
+    }
+    .slider-dots .dot.active {
+      width: 24px; border-radius: 5px; background-color: white;
+    }
+
+    /* Apartamentos chips UI */
+    .apartment-chip {
+      background-color: var(--primary-light);
+      color: var(--primary-deep);
+      border: 1.5px solid var(--primary-soft);
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .apartment-chip button {
+      background: none;
+      border: none;
+      color: var(--error-color);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .invoice-container { background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-md); margin-bottom: 1.5rem; overflow: hidden; border: 1px solid rgba(30, 74, 118, 0.08); }
+    .invoice-header { background: linear-gradient(105deg, #0a2f44, #1e4a76); padding: 2rem; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .invoice-body { padding: 2rem; }
+
+    .footer { background: #0a2f44; color: #d4e4f5; text-align: center; padding: 1.5rem; margin-top: auto; }
+
+    /* Admin Specific Styling */
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 1.5rem; }
+    .admin-card-metric {
+      background: white; border-radius: var(--radius-card); padding: 1.5rem;
+      box-shadow: var(--shadow-md); border-left: 5px solid var(--primary);
+    }
+    .admin-card-metric.green { border-left-color: var(--success-color); }
+    .admin-card-metric.accent { border-left-color: var(--accent); }
+    .admin-card-metric h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-gray); }
+    .admin-card-metric .value { font-size: 1.8rem; font-weight: 700; color: var(--primary-deep); margin-top: 4px; }
+    
+    .admin-split { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+    
+    .cursor-pointer { cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .admin-split { grid-template-columns: 1fr; }
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .font-controls-fixed { bottom: 16px; right: 16px; padding: 6px 12px; }
+      .navbar { padding: 0.5rem 0; }
+      .nav-menu { width: 100%; justify-content: center; }
+      .logo-area { margin: 0 auto; }
+      .btn-group { flex-direction: column; }
+    }
+
+    /* Estilos de impresión para la factura limpia */
+    @media print {
+      body {
+        background: white !important;
+        color: #000 !important;
+      }
+      .navbar, .font-controls-fixed, .footer, .no-print, #logoutBtnDashboard, .nav-menu {
+        display: none !important;
+      }
+      .invoice-container {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .invoice-header {
+        background: #0a2f44 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+        <div class="logo-text"><h1>Residencia Los Samanes</h1><span>Facturación de Condominio</span></div>
+      </div>
+      <nav class="nav-menu">
+        <a id="menuInicioNav" class="active"><i class="fas fa-home"></i> Inicio</a>
+        <a id="menuFacturacionNav"><i class="fas fa-receipt"></i> Facturación</a>
+        <a id="menuLoginNav"><i class="fas fa-sign-in-alt"></i> Inicio de sesión</a>
+        <a id="menuRegistroNav"><i class="fas fa-user-plus"></i> Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Accessability Floating Controls -->
+  <div class="font-controls-fixed">
+    <button class="font-btn" id="aumentarTexto" title="Aumentar tamaño de letra"><i class="fas fa-plus"></i></button>
+    <button class="font-btn" id="disminuirTexto" title="Disminuir tamaño de letra"><i class="fas fa-minus"></i></button>
+    <button class="font-btn" id="restaurarTexto" title="Restaurar tamaño de letra"><i class="fas fa-undo-alt"></i></button>
+  </div>
+
+  <main class="main-content">
+    
+    <!-- VISTA PÚBLICA (HOME) -->
+    <div id="publicView" class="view">
+      <div class="container">
+        
+        <!-- Slider / Hero Carousel -->
+        <div class="hero-slider" style="background: white; border-radius: 24px; overflow: hidden; margin-bottom: 2rem; box-shadow: var(--shadow-sm);">
+          <div class="slider-container" style="height: 380px; position: relative; background: #bdd4e8;" id="sliderContainer">
+            <img id="sliderImg" class="slider-image" style="width:100%; height:100%; object-fit:cover;" alt="Vista Los Samanes">
+            <div class="slider-caption" style="position: absolute; bottom:0; left:0; right:0; background: linear-gradient(to top, rgba(10,47,68,0.95), transparent); color:white; padding: 2.5rem 2rem;">
+              <h3 id="captionTitle" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.4rem;">Bienvenido a Los Samanes</h3>
+              <p id="captionText" style="font-size: 1.05rem; opacity: 0.9;">Gestión financiera inteligente</p>
+            </div>
+            <div class="slider-dots" id="sliderDots" style="position: absolute; bottom: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 10;"></div>
+          </div>
+        </div>
+
+        <!-- Welcome Info -->
+        <div class="welcome-card" style="background: white; border-radius: 24px; padding: 2.5rem 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(30, 74, 118, 0.08);">
+          <h2 style="font-size: 1.6rem; color: var(--primary-deep); margin-bottom: 0.8rem;"><i class="fas fa-building" style="margin-right: 10px; color: var(--primary);"></i> Portal de la Residencia Los Samanes</h2>
+          <p style="color: var(--text-gray); font-size: 1.05rem; max-width: 800px; line-height: 1.6;">Le damos la bienvenida a nuestro sistema integral de control financiero y administración. Aquí podrá verificar su balance de condominio en tiempo real, cargar pagos, consultar facturas históricas y gestionar de forma transparente el fondo común.</p>
+        </div>
+
+        <!-- Dashboard Shortcut Cards -->
+        <div class="grid-dashboard" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem;">
+          <div class="card" style="background:white; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(30, 74, 118, 0.08); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <div style="background: var(--primary-light); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.4rem; margin-bottom: 1rem;"><i class="fas fa-file-invoice-dollar"></i></div>
+              <h3 style="font-size: 1.2rem; color: var(--primary-deep); margin-bottom: 0.4rem;">Cuota General Actual</h3>
+              <p id="publicCuotaTotal" style="font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">$185.00</p>
+              <p style="color: var(--text-gray); font-size: 0.88rem;">Vence a finales del mes en curso.</p>
+            </div>
+            <button class="btn-outline" id="verFacturaPublic" style="width: 100%;">Ver Factura Modelo</button>
+          </div>
+          
+          <div class="card" style="background:white; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(30, 74, 118, 0.08); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <div style="background: #e0f2e9; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--success-color); font-size: 1.4rem; margin-bottom: 1rem;"><i class="fas fa-shield-alt"></i></div>
+              <h3 style="font-size: 1.2rem; color: var(--primary-deep); margin-bottom: 0.4rem;">Zona Privada</h3>
+              <p style="color: var(--text-gray); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5;">Inicie sesión para registrar un pago móvil, transferencia o divisa en efectivo, y chequear el estatus global de su piso.</p>
+            </div>
+            <button class="btn-primary" id="irLoginPublic" style="width: 100%;">Ingresar al Sistema <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VISTA DE AUTENTICACIÓN Y DASHBOARD (login/registro + pagos) -->
+    <div id="authDashboardView" class="view hidden">
+      <div class="container" id="authDashboardContainer"></div>
+    </div>
+
+    <!-- VISTA DE FACTURACIÓN -->
+    <div id="facturaView" class="view hidden">
+      <div class="container">
+        <div class="invoice-container" id="invoiceDynamic"></div>
+      </div>
+    </div>
+
+    <!-- VISTA DE RECUPERACIÓN DE CONTRASEÑA -->
+    <div id="recoveryView" class="view hidden">
+      <div class="container">
+        <div class="recovery-card" style="max-width: 600px; margin: 2rem auto; padding: 2.5rem 2rem; background: white; border-radius: 24px; box-shadow: var(--shadow-md); border: 1px solid rgba(30, 74, 118, 0.08);">
+          <h2 style="color: var(--primary-deep); font-size: 1.5rem; margin-bottom: 0.5rem;"><i class="fas fa-lock" style="color: var(--primary); margin-right: 8px;"></i> Recuperar Acceso</h2>
+          <p style="color: var(--text-gray); font-size: 0.95rem; margin-bottom: 1.5rem;">Conteste las preguntas que configuró al registrarse para reestablecer su contraseña e ingresar de inmediato.</p>
+          
+          <div id="recoveryStep1">
+            <div class="form-group">
+              <label>Cédula de Identidad (8 dígitos)</label>
+              <div class="input-wrapper">
+                <i class="fas fa-address-card field-icon"></i>
+                <input type="text" id="recoveryCedula" placeholder="Ej: 12345678" maxlength="8">
+              </div>
+            </div>
+            <button id="searchUserBtn" class="btn-primary" style="width: 100%;">Buscar Propietario <i class="fas fa-search"></i></button>
+            <div id="recoverySearchMsg" class="message"></div>
+          </div>
+          
+          <div id="recoveryStep2" class="hidden" style="margin-top: 1.5rem; border-top: 1.5px solid var(--primary-soft); padding-top: 1.5rem;">
+            <p style="font-weight: 600; font-size: 0.95rem; color: var(--primary); margin-bottom: 1.2rem;"><i class="fas fa-user-shield"></i> Validar Respuestas de Seguridad:</p>
+            
+            <div class="form-group">
+              <label>¿Cuál es su serie favorita?</label>
+              <div class="input-wrapper">
+                <i class="fas fa-tv field-icon"></i>
+                <input type="text" id="ansSerieRec">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>¿Cuál es su color favorito?</label>
+              <div class="input-wrapper">
+                <i class="fas fa-palette field-icon"></i>
+                <input type="text" id="ansColorRec">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>¿Cuál es el apellido de su mamá?</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user-friends field-icon"></i>
+                <input type="text" id="ansMadreRec">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>¿Cuál es el nombre de su mascota?</label>
+              <div class="input-wrapper">
+                <i class="fas fa-paw field-icon"></i>
+                <input type="text" id="ansMascotaRec">
+              </div>
+            </div>
+            <div class="form-group" id="groupRecoveryPassword">
+              <label>Nueva Contraseña</label>
+              <div class="password-wrapper">
+                <i class="fas fa-lock field-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray);"></i>
+                <input type="password" id="recoveryNewPassword" style="padding-left: 2.5rem;" placeholder="Escriba su nueva contraseña">
+                <span class="toggle-password" data-target="recoveryNewPassword"><i class="fas fa-eye"></i></span>
+              </div>
+              <div class="strength-meter-container">
+                <div class="strength-bar">
+                  <div class="strength-progress" id="recoveryStrengthBarProgress"></div>
+                </div>
+                <div class="strength-text" id="recoveryStrengthLabel" style="color: var(--text-gray);">Fuerza de Contraseña: Demasiado Corta</div>
+              </div>
+            </div>
+
+            <div class="form-group" id="groupRecoveryPasswordConfirm">
+              <label>Confirmar nueva contraseña</label>
+              <div class="password-wrapper">
+                <i class="fas fa-lock field-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray);"></i>
+                <input type="password" id="recoveryNewPasswordConfirm" style="padding-left: 2.5rem;" placeholder="Confirme su nueva contraseña">
+                <span class="toggle-password" data-target="recoveryNewPasswordConfirm"><i class="fas fa-eye"></i></span>
+              </div>
+              <div class="form-feedback-text" id="feedbackRecoveryPasswordConfirm"></div>
+            </div>
+
+            <div class="password-requirements" id="recoveryPwdReqs" style="margin-top: -0.5rem; margin-bottom: 1.2rem;">
+              🔒 Requiere: 8-20 chars, Mayúscula, número, símbolo especial, máx 3 caracteres idénticos repetidos.
+            </div>
+            <button id="verifyRecoveryBtn" class="btn-primary" style="width: 100%; margin-top: 1rem;">Verificar y Cambiar Contraseña <i class="fas fa-key"></i></button>
+            <div id="recoveryVerifyMsg" class="message"></div>
+          </div>
+          
+          <button id="cancelRecoveryBtn" class="btn-outline" style="margin-top: 1.5rem; width: 100%;">Cancelar y volver al inicio</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p><i class="far fa-copyright"></i> 2026 Residencia Los Samanes - Sistema Profesional de Facturación</p></div>
+  </footer>
+
+  <!-- MODAL DE COMPROBANTE DE PAGO -->
+  <div id="receiptModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: white; border-radius: 20px; max-width: 500px; width: 90%; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid var(--primary-soft);">
+      <div style="background: var(--primary-deep); color: white; padding: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 1.1rem; font-weight: 700;"><i class="fas fa-receipt"></i> Detalle de Comprobante - <span id="modalAptoTitle"></span></h3>
+        <button onclick="cerrarReceiptModal()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.25rem;"><i class="fas fa-times"></i></button>
+      </div>
+      <div style="padding: 1.5rem; text-align: center; max-height: 70vh; overflow-y: auto;" id="modalReceiptContent">
+        <!-- Se llena dinámicamente -->
+      </div>
+      <div style="background: #f8fafc; padding: 1rem; text-align: right; border-top: 1px solid var(--primary-soft);">
+        <button class="btn-primary" onclick="cerrarReceiptModal()">Cerrar Vista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE MENSAJES Y CONFIRMACIÓN PERSONALIZADO (CERO ALERTS/CONFIRMS NATIVOS) -->
+  <div id="confirmModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: white; border-radius: 20px; max-width: 420px; width: 90%; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid var(--primary-soft);">
+      <div style="background: var(--primary-deep); color: white; padding: 1.25rem; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-info-circle" id="confirmModalIcon" style="font-size: 1.4rem; color: var(--accent);"></i>
+        <h3 style="font-size: 1.1rem; font-weight: 700;" id="confirmModalTitle">Atención</h3>
+      </div>
+      <div style="padding: 1.5rem; color: var(--primary-deep); font-size: 0.95rem;" id="confirmModalText">
+        ¿Desea realizar esta operación?
+      </div>
+      <div style="background: #f8fafc; padding: 1rem; text-align: right; border-top: 1px solid var(--primary-soft); display: flex; gap: 10px; justify-content: flex-end;">
+        <button class="btn-outline" id="confirmModalCancelBtn">Cancelar</button>
+        <button class="btn-primary" id="confirmModalConfirmBtn" style="background: var(--error-color);">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const images = [
+      { url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1400&h=500&fit=crop", title: "Áreas Verdes y Jardines", text: "Espacios limpios y mantenidos para el disfrute familiar." },
+      { url: "https://images.unsplash.com/photo-1560518883-ce09059bcff1?w=1400&h=500&fit=crop", title: "Seguridad Privada 24/7", text: "Acceso estrictamente vigilado para la tranquilidad de su hogar." },
+      { url: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=1400&h=500&fit=crop", title: "Arquitectura y Mantenimiento", text: "Garantizando la plusvalía de su propiedad." }
+    ];
+    let currentIndex = 0, intervalId;
+    const sliderImg = document.getElementById('sliderImg');
+    const captionTitle = document.getElementById('captionTitle');
+    const captionText = document.getElementById('captionText');
+    const dotsContainer = document.getElementById('sliderDots');
+
+    function updateSlider(i) {
+      if (!sliderImg) return;
+      sliderImg.src = images[i].url;
+      captionTitle.innerText = images[i].title;
+      captionText.innerText = images[i].text;
+      document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateSlider(currentIndex);
+    }
+
+    function startCarousel() {
+      if (intervalId) clearInterval(intervalId);
+      intervalId = setInterval(nextSlide, 5000);
+    }
+
+    function createDots() {
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+      images.forEach((_, idx) => {
+        let dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (idx === currentIndex) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+          currentIndex = idx;
+          updateSlider(currentIndex);
+          startCarousel();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    createDots();
+    updateSlider(0);
+    startCarousel();
+
+    const htmlEl = document.documentElement;
+    let currentFont = 16;
+    function setFontSize(size) {
+      if (size >= 12 && size <= 26) {
+        htmlEl.style.fontSize = size + 'px';
+        currentFont = size;
+      }
+    }
+    document.getElementById('aumentarTexto').onclick = () => setFontSize(Math.min(26, currentFont + 1.5));
+    document.getElementById('disminuirTexto').onclick = () => setFontSize(Math.max(12, currentFont - 1.5));
+    document.getElementById('restaurarTexto').onclick = () => setFontSize(16);
+
+    function generarUnidades() {
+      let u = [];
+      for (let p = 1; p <= 18; p++) {
+        for (let d = 1; d <= 4; d++) {
+          u.push({ id: `P${p}-D${d}`, display: `Piso ${p} - Depto ${d}`, piso: p, depto: d, tipo: 'standard' });
+        }
+      }
+      u.push({ id: `PH-PH1`, display: `Penthouse PH1`, tipo: 'penthouse', piso: 'PH', depto: 'PH1' }, { id: `PH-PH2`, display: `Penthouse PH2`, tipo: 'penthouse', piso: 'PH', depto: 'PH2' });
+      return u;
+    }
+    const todasUnidades = generarUnidades();
+    
+    let pagosEstado = {};
+    let comprobantesEstado = {};
+    let usuariosRegistrados = [];
+    let configCondominio = { 
+      cuotaBase: 185.00, 
+      fondoReserva: 32.50,
+      pmTelefono: "0412-1234567",
+      pmRif: "V-12345678-9",
+      pmBanco: "Banesco",
+      transAlias: "Condominio Los Samanes",
+      transCuenta: "0134-0123-45-6789012345",
+      transRif: "J-12345678-9",
+      transBanco: "Banesco"
+    };
+    let currentUser = null;
+    let tempSelectedUnits = []; // Para acumular apartamentos en modo multi-unidad
+    let uploadedReceiptBase64 = ""; // Variable temporal para adjunto de comprobantes
+    let occupiedUnits = [];
+
+    function cargarDatosPublicos() {
+      fetch('get_public_data.php')
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            occupiedUnits = data.occupiedUnits || [];
+            usuariosRegistrados = [];
+            (data.cedulas || []).forEach((c, idx) => {
+              usuariosRegistrados.push({
+                cedula: c,
+                username: data.usernames[idx] || '',
+                email: data.emails[idx] || ''
+              });
+            });
+          }
+        })
+        .catch(err => console.error("Error al cargar datos públicos de validación:", err));
+    }
+
+    function initData() {
+      // Usamos sufijo _v2 para forzar una limpieza completa de datos de pruebas previos en el navegador
+      const storagePagos = localStorage.getItem('condominio_pagos_los_samanes_v2');
+      const storageComprobantes = localStorage.getItem('condominio_comprobantes_v2');
+      const storageUsers = localStorage.getItem('condominio_usuarios_v2');
+      const storageConfig = localStorage.getItem('condominio_config_v2');
+
+      if (storagePagos) {
+        pagosEstado = JSON.parse(storagePagos);
+      } else {
+        todasUnidades.forEach(u => pagosEstado[u.id] = false);
+        savePagos();
+      }
+
+      if (storageComprobantes) {
+        comprobantesEstado = JSON.parse(storageComprobantes);
+      } else {
+        comprobantesEstado = {};
+        saveComprobantes();
+      }
+
+      if (storageUsers) {
+        usuariosRegistrados = JSON.parse(storageUsers);
+      } else {
+        // Inicializamos el sistema totalmente limpio sin usuarios por defecto (cero datos semilla)
+        usuariosRegistrados = [];
+        saveUsers();
+      }
+
+      if (storageConfig) {
+        configCondominio = JSON.parse(storageConfig);
+        if (configCondominio.pmTelefono === undefined) {
+          configCondominio.pmTelefono = "0412-1234567";
+          configCondominio.pmRif = "V-12345678-9";
+          configCondominio.pmBanco = "Banesco";
+          configCondominio.transAlias = "Condominio Los Samanes";
+          configCondominio.transCuenta = "0134-0123-45-6789012345";
+          configCondominio.transRif = "J-12345678-9";
+          configCondominio.transBanco = "Banesco";
+          saveConfig();
+        }
+      } else {
+        saveConfig();
+      }
+      actualizarPublicCuota();
+
+      cargarDatosPublicos();
+    }
+
+    function savePagos() { localStorage.setItem('condominio_pagos_los_samanes_v2', JSON.stringify(pagosEstado)); }
+    function saveComprobantes() { localStorage.setItem('condominio_comprobantes_v2', JSON.stringify(comprobantesEstado)); }
+    function saveUsers() { localStorage.setItem('condominio_usuarios_v2', JSON.stringify(usuariosRegistrados)); }
+    function saveConfig() { 
+      localStorage.setItem('condominio_config_v2', JSON.stringify(configCondominio)); 
+      actualizarPublicCuota();
+    }
+    function actualizarPublicCuota() {
+      const publicCuotaEl = document.getElementById('publicCuotaTotal');
+      if (publicCuotaEl) {
+        publicCuotaEl.innerText = `$${(configCondominio.cuotaBase + configCondominio.fondoReserva).toFixed(2)}`;
+      }
+    }
+    function generarIp() { return Math.floor(100000 + Math.random() * 900000).toString(); }
+
+    function validarCedula(cedula) { return /^\d{8}$/.test(cedula); }
+    
+    function validarNombreReal(texto) {
+      const limpio = texto.trim();
+      if (limpio.length < 2 || limpio.length > 40) return false;
+      if (!/^[A-Za-záéíóúñÁÉÍÓÚÑ\s]+$/.test(limpio)) return false;
+      const tieneVocal = /[aeiouáéíóú]/i.test(limpio);
+      if (!tieneVocal) return false;
+      const repetidos = /(.)\1{3,}/.test(limpio);
+      return !repetidos;
+    }
+
+    function validarTelefonoVzla(tel) {
+      return /^(0412|0414|0416|0424|0426)\d{7}$/.test(tel);
+    }
+
+    function validarUsername(username) {
+      return username.length >= 5 && username.length <= 25 && /^[a-zA-Z0-9_]+$/.test(username);
+    }
+
+    function validarEmail(email) {
+      return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    }
+
+    function validarPasswordSegura(pwd) {
+      if (pwd.length < 8 || pwd.length > 20) return false;
+      if (!/[A-Z]/.test(pwd)) return false;
+      if (!/[0-9]/.test(pwd)) return false;
+      if (!/[!@#$%^&*(),.?":{}|<>]/.test(pwd)) return false;
+      const freq = {};
+      for (let ch of pwd) {
+        freq[ch] = (freq[ch] || 0) + 1;
+        if (freq[ch] > 3) return false;
+      }
+      return true;
+    }
+
+    function isUnitOccupied(unidadId) {
+      return occupiedUnits.includes(unidadId);
+    }
+
+    function actualizarNavegacion() {
+      const regNav = document.getElementById('menuRegistroNav');
+      const loginNav = document.getElementById('menuLoginNav');
+      if (currentUser) {
+        if (regNav) regNav.classList.add('hidden');
+        if (loginNav) {
+          if (currentUser.rol === 'admin') {
+            loginNav.innerHTML = '<i class="fas fa-user-shield"></i> Panel Admin';
+          } else {
+            loginNav.innerHTML = '<i class="fas fa-user"></i> Mi Panel';
+          }
+        }
+      } else {
+        if (regNav) regNav.classList.remove('hidden');
+        if (loginNav) {
+          loginNav.innerHTML = '<i class="fas fa-sign-in-alt"></i> Inicio de sesión';
+        }
+      }
+    }
+
+    function switchView(targetView) {
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+      
+      const v = document.getElementById(targetView);
+      if (v) v.classList.remove('hidden');
+
+      actualizarNavegacion();
+
+      if (targetView === 'publicView') {
+        document.getElementById('menuInicioNav').classList.add('active');
+      } else if (targetView === 'authDashboardView') {
+        if (currentUser) {
+          document.getElementById('menuLoginNav').classList.add('active');
+          const authCard = document.getElementById('authCard');
+          const dashboardContainer = document.getElementById('dashboardContainer');
+          const adminDashboardContainer = document.getElementById('adminDashboardContainer');
+          
+          if (authCard) authCard.classList.add('hidden');
+          
+          if (currentUser.rol === 'admin') {
+            if (dashboardContainer) dashboardContainer.classList.add('hidden');
+            if (adminDashboardContainer) adminDashboardContainer.classList.remove('hidden');
+            actualizarAdminDashboard();
+          } else {
+            if (adminDashboardContainer) adminDashboardContainer.classList.add('hidden');
+            if (dashboardContainer) dashboardContainer.classList.remove('hidden');
+            actualizarDashboard();
+          }
+        } else {
+          const container = document.getElementById('authDashboardContainer');
+          container.innerHTML = buildAuthHTML();
+          attachAuthEvents();
+          initRegistrationWizard();
+        }
+      } else if (targetView === 'facturaView') {
+        document.getElementById('menuFacturacionNav').classList.add('active');
+        renderizarFacturaDinamica();
+      }
+    }
+
+    document.getElementById('menuInicioNav').addEventListener('click', () => switchView('publicView'));
+    document.getElementById('menuFacturacionNav').addEventListener('click', () => switchView('facturaView'));
+    document.getElementById('menuLoginNav').addEventListener('click', () => {
+      switchView('authDashboardView');
+      const lTab = document.querySelector('.tab-btn[data-tab="login"]');
+      if (lTab) lTab.click();
+    });
+    document.getElementById('menuRegistroNav').addEventListener('click', () => {
+      switchView('authDashboardView');
+      const rTab = document.querySelector('.tab-btn[data-tab="register"]');
+      if (rTab) rTab.click();
+    });
+
+    document.getElementById('verFacturaPublic').addEventListener('click', () => switchView('facturaView'));
+    document.getElementById('irLoginPublic').addEventListener('click', () => {
+      switchView('authDashboardView');
+      const lTab = document.querySelector('.tab-btn[data-tab="login"]');
+      if (lTab) lTab.click();
+    });
+
+    function buildAuthHTML() {
+      return `
+        <div id="authCard" class="auth-card">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="login"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</button>
+            <button class="tab-btn" data-tab="register"><i class="fas fa-user-plus"></i> Registrarse</button>
+          </div>
+          
+          <!-- INICIO DE SESIÓN -->
+          <div id="loginPanel" class="form-panel" style="padding: 1.5rem;">
+            <form id="loginForm">
+              <div class="form-group">
+                <label>Usuario / Cédula</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-user field-icon"></i>
+                  <input type="text" id="loginIdentifier" required placeholder="Nombre de usuario o cédula">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label>Contraseña</label>
+                <div class="password-wrapper">
+                  <i class="fas fa-lock field-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray);"></i>
+                  <input type="password" id="loginPassword" required style="padding-left: 2.5rem;">
+                  <span class="toggle-password" data-target="loginPassword"><i class="fas fa-eye"></i></span>
+                </div>
+              </div>
+              
+              <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Acceder Seguro <i class="fas fa-shield-alt"></i></button>
+              <div id="forgotLinkContainer" style="min-height: 2rem; text-align: right;"></div>
+              <div id="loginMessage" class="message"></div>
+            </form>
+          </div>
+          
+          <!-- REGISTRO CON WIZARD MULTI-PASOS -->
+          <div id="registerPanel" class="form-panel hidden" style="padding: 1.5rem;">
+            
+            <div class="wizard-steps">
+              <div class="wizard-step-indicator active" id="stepIndicator1" title="Datos Personales">1</div>
+              <div class="wizard-step-indicator" id="stepIndicator2" title="Unidad">2</div>
+              <div class="wizard-step-indicator" id="stepIndicator3" title="Seguridad">3</div>
+            </div>
+
+            <form id="registerForm">
+              
+              <!-- PASO 1: DATOS PERSONALES -->
+              <div class="form-step-panel" id="stepPanel1">
+                <h4 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-id-card"></i> Paso 1: Información de Contacto</h4>
+                
+                <div class="form-grid-2">
+                  <div class="form-group" id="groupCedula">
+                    <label>Cédula de Identidad (8 dígitos)</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-address-card field-icon"></i>
+                      <input type="text" id="regCedula" required maxlength="8" placeholder="Ej: 12345678">
+                    </div>
+                    <div class="form-feedback-text" id="feedbackCedula"></div>
+                  </div>
+
+                  <div class="form-group" id="groupTelefono">
+                    <label>Teléfono Celular (Ej: 04121234567)</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-phone field-icon"></i>
+                      <input type="tel" id="regTelefono" required placeholder="Prefijos válidos: 0412/0414/0416/0424/0426">
+                    </div>
+                    <div class="form-feedback-text" id="feedbackTelefono"></div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group" id="groupNombre">
+                    <label>Primer Nombre</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-user field-icon"></i>
+                      <input type="text" id="regNombre" required placeholder="Ej: Juan">
+                    </div>
+                    <div class="form-feedback-text" id="feedbackNombre"></div>
+                  </div>
+
+                  <div class="form-group" id="groupApellido">
+                    <label>Primer Apellido</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-user field-icon"></i>
+                      <input type="text" id="regApellido" required placeholder="Ej: Rodríguez">
+                    </div>
+                    <div class="form-feedback-text" id="feedbackApellido"></div>
+                  </div>
+                </div>
+
+                <div class="form-group" id="groupEmail">
+                  <label>Correo Electrónico</label>
+                  <div class="flex-row">
+                    <div class="input-wrapper" style="flex: 1;">
+                      <i class="fas fa-envelope field-icon"></i>
+                      <input type="email" id="regEmail" required placeholder="Ej: usuario@correo.com">
+                    </div>
+                    <button type="button" id="verifyEmailBtn" class="inline-verify">Validar</button>
+                  </div>
+                  <div class="form-feedback-text" id="feedbackEmail"></div>
+                </div>
+
+                <div class="btn-group">
+                  <button type="button" class="btn-primary" id="btnNext1" style="flex: 1; justify-content: center;">Siguiente Paso <i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- PASO 2: ASIGNACIÓN DE UNIDAD (MODO SINGLE O MULTI-APARTAMENTO) -->
+              <div class="form-step-panel hidden" id="stepPanel2">
+                <h4 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-home"></i> Paso 2: Ubicación e Identificación de Unidad</h4>
+                
+                <!-- PREGUNTA OPTIMIZADA DE MULTI-APARTAMENTO -->
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <label style="font-weight: 700;">¿Posee más de un solo apartamento en la residencia?</label>
+                  <div style="display: flex; gap: 1rem; margin-top: 0.5rem; background: var(--primary-light); padding: 0.8rem; border-radius: var(--radius-input);">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; color: var(--primary-deep); margin: 0;">
+                      <input type="radio" name="multiApartamento" value="no" checked style="width: auto; margin: 0; cursor: pointer;"> No, solo uno
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; color: var(--primary-deep); margin: 0;">
+                      <input type="radio" name="multiApartamento" value="si" style="width: auto; margin: 0; cursor: pointer;"> Sí, poseo varios
+                    </label>
+                  </div>
+                </div>
+
+                <!-- SUB-SECCIÓN: UN SOLO APARTAMENTO -->
+                <div id="singleUnitSelectionContainer">
+                  <div class="form-group">
+                    <label>Tipo de Inmueble</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-building field-icon"></i>
+                      <select id="tipoUnidad">
+                        <option value="standard">Departamento Residencial</option>
+                        <option value="penthouse">Penthouse</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Campos Estándar -->
+                  <div id="standardInputs" style="display: flex; gap: 1rem; margin-bottom: 1.2rem;">
+                    <div class="form-group" style="flex: 1;">
+                      <label>Piso (1 al 18)</label>
+                      <div class="input-wrapper">
+                        <i class="fas fa-layer-group field-icon"></i>
+                        <select id="regPiso">
+                          ${Array.from({length: 18}, (_, i) => `<option value="${i+1}">Piso ${i+1}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                      <label>N° Departamento (1 al 4)</label>
+                      <div class="input-wrapper">
+                        <i class="fas fa-door-closed field-icon"></i>
+                        <select id="regNumero">
+                          <option value="1">Depto 1</option>
+                          <option value="2">Depto 2</option>
+                          <option value="3">Depto 3</option>
+                          <option value="4">Depto 4</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Campos Penthouse -->
+                  <div id="phInputs" class="hidden" style="margin-bottom: 1.2rem;">
+                    <div class="form-group">
+                      <label>Seleccione Penthouse</label>
+                      <div class="input-wrapper">
+                        <i class="fas fa-crown field-icon"></i>
+                        <select id="regPH">
+                          <option value="PH1">PH1</option>
+                          <option value="PH2">PH2</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Alerta de unidad reservada -->
+                  <div id="occupancyAlert" class="message success" style="margin-bottom: 1rem; font-size: 0.88rem;">
+                    <i class="fas fa-check-circle"></i> Unidad disponible para registro.
+                  </div>
+                </div>
+
+                <!-- SUB-SECCIÓN: POSEE MÁS DE UN APARTAMENTO -->
+                <div id="multiUnitSelectionContainer" class="hidden">
+                  <h5 style="font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;"><i class="fas fa-plus-circle"></i> Agregar apartamentos a su propiedad:</h5>
+                  
+                  <div style="background: #fafcfe; border: 1.5px dashed #cbdde9; border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0.8rem;">
+                      <label>Tipo de Inmueble</label>
+                      <select id="tipoUnidadMulti" style="background-color: white;">
+                        <option value="standard">Departamento Residencial</option>
+                        <option value="penthouse">Penthouse</option>
+                      </select>
+                    </div>
+                    
+                    <div id="standardInputsMulti" style="display: flex; gap: 0.8rem; margin-bottom: 0.8rem;">
+                      <div style="flex: 1;">
+                        <label style="display:block; font-size: 0.8rem; font-weight:600; margin-bottom:0.25rem;">Piso</label>
+                        <select id="regPisoMulti" style="background-color: white;">
+                          ${Array.from({length: 18}, (_, i) => `<option value="${i+1}">Piso ${i+1}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div style="flex: 1;">
+                        <label style="display:block; font-size: 0.8rem; font-weight:600; margin-bottom:0.25rem;">N° Depto</label>
+                        <select id="regNumeroMulti" style="background-color: white;">
+                          <option value="1">Depto 1</option>
+                          <option value="2">Depto 2</option>
+                          <option value="3">Depto 3</option>
+                          <option value="4">Depto 4</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div id="phInputsMulti" class="hidden" style="margin-bottom: 0.8rem;">
+                      <label style="display:block; font-size: 0.8rem; font-weight:600; margin-bottom:0.25rem;">Penthouse</label>
+                      <select id="regPHMulti" style="background-color: white;">
+                        <option value="PH1">PH1</option>
+                        <option value="PH2">PH2</option>
+                      </select>
+                    </div>
+
+                    <button type="button" id="btnAddMultiUnit" class="btn-outline" style="width: 100%; border-style: solid; font-size:0.88rem; padding:0.6rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                      <i class="fas fa-plus"></i> Añadir apartamento a mi lista
+                    </button>
+                  </div>
+
+                  <label style="font-weight: 700; font-size: 0.85rem; color: var(--primary-deep);">Mis apartamentos agregados:</label>
+                  <div id="addedUnitsList" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1rem; min-height: 55px; background: #f0f6fc; padding: 0.8rem; border-radius: 12px; border: 1px solid var(--primary-soft);">
+                    <span style="color: var(--text-gray); font-size: 0.85rem; font-style: italic;" id="noUnitsPlaceholder">No ha agregado ningún apartamento aún.</span>
+                  </div>
+                  
+                  <div id="multiOccupancyAlert" class="message hidden" style="font-size: 0.88rem; margin-bottom: 1rem;"></div>
+                </div>
+
+                <div class="btn-group">
+                  <button type="button" class="btn-outline" id="btnPrev2"><i class="fas fa-arrow-left"></i> Atrás</button>
+                  <button type="button" class="btn-primary" id="btnNext2" style="flex: 1; justify-content: center;">Siguiente Paso <i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- PASO 3: SEGURIDAD Y CREDENCIALES -->
+              <div class="form-step-panel hidden" id="stepPanel3">
+                <h4 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-key"></i> Paso 3: Credenciales de Acceso y Recuperación</h4>
+                
+                <div class="form-grid-2">
+                  <div class="form-group" id="groupUsername">
+                    <label>Nombre de Usuario (5-25 caracteres)</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-user-tag field-icon"></i>
+                      <input type="text" id="regUsername" required placeholder="Ej: juan_condominio">
+                    </div>
+                    <div class="form-feedback-text" id="feedbackUsername"></div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group" id="groupPassword">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                      <i class="fas fa-lock field-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray);"></i>
+                      <input type="password" id="regPassword" required style="padding-left: 2.5rem;" placeholder="Mínimo 8 caracteres">
+                      <span class="toggle-password" data-target="regPassword"><i class="fas fa-eye"></i></span>
+                    </div>
+                    
+                    <div class="strength-meter-container">
+                      <div class="strength-bar">
+                        <div class="strength-progress" id="strengthBarProgress"></div>
+                      </div>
+                      <div class="strength-text" id="strengthLabel" style="color: var(--text-gray);">Fuerza de Contraseña: Demasiado Corta</div>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="groupPasswordConfirm">
+                    <label>Confirmar Contraseña</label>
+                    <div class="password-wrapper">
+                      <i class="fas fa-lock field-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray);"></i>
+                      <input type="password" id="regPasswordConfirm" required style="padding-left: 2.5rem;">
+                      <span class="toggle-password" data-target="regPasswordConfirm"><i class="fas fa-eye"></i></span>
+                    </div>
+                    <div class="form-feedback-text" id="feedbackPasswordConfirm"></div>
+                  </div>
+                </div>
+
+                <div class="password-requirements" id="pwdReqs" style="margin-top: -0.5rem; margin-bottom: 1.2rem;">
+                  🔒 Requiere: 8-20 chars, Mayúscula, número, símbolo especial, máx 3 caracteres idénticos repetidos.
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--primary-soft); margin: 1.5rem 0;">
+                <p style="font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-question-circle"></i> Preguntas de Seguridad obligatorias (para recuperar acceso)</p>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label>¿Cuál es su serie favorita?</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-tv field-icon"></i>
+                      <input type="text" id="regSerie" required placeholder="Ej: Lost">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>¿Cuál es su color favorito?</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-palette field-icon"></i>
+                      <input type="text" id="regColor" required placeholder="Ej: Azul">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label>¿Cuál es el apellido de su mamá?</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-user-friends field-icon"></i>
+                      <input type="text" id="regApellidoMadre" required placeholder="Ej: Mendoza">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>¿Cuál es el nombre de su mascota?</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-paw field-icon"></i>
+                      <input type="text" id="regMascota" required placeholder="Ej: Firu">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btn-group">
+                  <button type="button" class="btn-outline" id="btnPrev3"><i class="fas fa-arrow-left"></i> Atrás</button>
+                  <button type="submit" class="btn-primary" id="btnRegisterSubmit" style="flex: 1; justify-content: center;">Completar Registro <i class="fas fa-check-circle"></i></button>
+                </div>
+                <div id="registerMessage" class="message"></div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- DASHBOARD PRIVADO ADAPTADO MULTI-APARTAMENTOS -->
+        <div id="dashboardContainer" class="hidden">
+          <div class="dashboard-header" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div class="user-info" id="userInfoPanel" style="color: var(--primary-deep); font-weight: 600; font-size: 0.95rem;"></div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="verFacturaBtn" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.88rem;"><i class="fas fa-file-invoice"></i> Mi Factura</button>
+              <button id="homeBtnPublic" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.88rem;"><i class="fas fa-home"></i> Volver al Inicio</button>
+              <button id="logoutBtnDashboard" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.88rem; background: var(--error-color);"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+            </div>
+          </div>
+          
+          <div class="payment-section">
+            <h3 style="color: var(--primary-deep); margin-bottom: 0.5rem;"><i class="fas fa-wallet" style="color: var(--primary);"></i> Registro Rápido de Pago</h3>
+            
+            <!-- BANNER DE MONTO TOTAL EN GRANDE -->
+            <div id="totalToPayBanner" style="margin: 1rem 0 1.5rem 0; padding: 1.5rem; background: linear-gradient(135deg, var(--primary-deep), var(--primary)); color: white; border-radius: 18px; text-align: center; box-shadow: var(--shadow-sm); transition: all 0.3s ease;">
+              <p style="text-transform: uppercase; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 0.4rem; opacity: 0.95;"><i class="fas fa-file-invoice-dollar"></i> Monto total pendiente a pagar este mes</p>
+              <h2 id="totalToPayAmount" style="font-size: 3.2rem; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px;">$0.00</h2>
+              <p id="totalToPaySubtitle" style="font-size: 0.88rem; margin: 0.5rem 0 0 0; opacity: 0.9; font-style: italic;"></p>
+            </div>
+
+            <p id="residentCuotaCost" style="color: var(--text-gray); font-size: 1rem; margin-bottom: 0.5rem;">Costo de Alícuota por apartamento: $185.00 + reserva $32.50 = <strong style="color: var(--primary); font-size: 1.15rem;">$217.50</strong></p>
+            
+            <!-- CONTENEDOR DE ESTADOS DE UNIDADES -->
+            <div style="margin: 1rem 0; padding: 1.2rem; background-color: var(--primary-light); border-radius: 14px; width: 100%;">
+              <h5 style="color: var(--primary-deep); font-weight: 700; margin-bottom: 0.5rem;"><i class="fas fa-key"></i> Estatus de mis Unidades:</h5>
+              <div id="miEstadoPago" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+            </div>
+
+            <!-- SELECTOR DINÁMICO DE UNIDAD A PAGAR -->
+            <div id="unitPaySelectorContainer" class="form-group" style="margin-top: 1rem;">
+              <label style="font-weight: 700; color: var(--primary-deep);">Seleccione apartamento que desea solventar:</label>
+              <div class="input-wrapper">
+                <i class="fas fa-building field-icon"></i>
+                <select id="dashboardPayUnitSelect" style="background-color: white;"></select>
+              </div>
+            </div>
+
+            <h4 style="font-size: 0.9rem; color: var(--primary-deep); margin-top: 1rem;">Seleccione Método de Pago:</h4>
+            <div class="methods">
+              <button data-method="pagomovil" class="method-btn"><i class="fas fa-mobile-alt"></i> Pago Móvil</button>
+              <button data-method="transferencia" class="method-btn"><i class="fas fa-university"></i> Transferencia</button>
+              <button data-method="efectivo" class="method-btn"><i class="fas fa-money-bill-wave"></i> Efectivo ($)</button>
+              <button data-method="divisas" class="method-btn"><i class="fas fa-coins"></i> Zelle / Divisas</button>
+            </div>
+
+            <!-- DETALLES DE PAGO MÓVIL Y TRANSFERENCIA -->
+            <div id="paymentInstructionsContainer" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 12px; border: 1px solid var(--primary-soft);">
+              <h5 style="color: var(--primary-deep); font-weight: 700; margin-bottom: 0.5rem;"><i class="fas fa-info-circle"></i> Datos para concretar el pago:</h5>
+              <div id="paymentInstructionsText" style="font-size: 0.88rem; color: var(--text-gray); line-height: 1.5;"></div>
+            </div>
+            
+            <!-- Módulo de comprobantes adjuntos -->
+            <div style="border-top: 1px dashed var(--primary-soft); padding-top: 0.75rem; margin-top: 1rem;">
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--primary-deep); display: block; margin-bottom: 4px;"><i class="fas fa-file-upload"></i> Adjuntar Comprobante (Físico o Foto)</label>
+              <p style="font-size: 0.7rem; color: #5a6874; margin-bottom: 8px;">Suba una captura de su pago (Máx 1MB). Si no adjunta ninguna, el sistema creará un recibo digital automáticamente.</p>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="file" id="payReceiptInput" accept="image/*" style="display: none;">
+                <button type="button" class="btn-outline" onclick="document.getElementById('payReceiptInput').click()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="fas fa-camera"></i> Subir Comprobante</button>
+                <span id="receiptFileName" style="font-size: 0.75rem; color: var(--accent); font-weight: 600;">Sin archivo adjunto</span>
+              </div>
+              <div id="receiptPreview" style="margin-top: 10px; max-width: 120px; border-radius: 8px; overflow: hidden; display: none;">
+                <img id="receiptPreviewImg" src="" style="width: 100%; height: auto; border: 1px solid var(--primary-soft);">
+              </div>
+            </div>
+            
+            <button id="confirmPayBtn" class="btn-primary" style="width: 100%; margin-top: 1rem; height: 48px;">Confirmar y Cargar Transacción <i class="fas fa-check"></i></button>
+            <div id="payFeedback"></div>
+          </div>
+
+          <!-- SECCIÓN TABLA EDIFICIOS (VISIBLE SOLO PARA ADMIN) -->
+          <div id="seccionTablaEdificios" class="hidden" style="margin-top: 1.5rem;">
+            <h3 style="color: var(--primary-deep); margin: 2rem 0 1rem;"><i class="fas fa-list" style="color: var(--primary);"></i> Estado de Cuenta General (Pisos / Alícuotas)</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Piso / Nivel</th>
+                    <th>Unidad Habitacional</th>
+                    <th>Estado del Mes</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+              </table>
+            </div>
+            <div id="statsResumen" class="message" style="background-color: white; border: 1px solid rgba(30, 74, 118, 0.08); text-align: left; font-size: 1rem;"></div>
+          </div>
+        </div>
+
+        <!-- ================== PANEL DE CONTROL DEL ADMINISTRADOR (ADMIN DASHBOARD) ================== -->
+        <div id="adminDashboardContainer" class="hidden">
+          <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:1.25rem; background: linear-gradient(105deg, #0a2f44, #2c7da0); color:white; border-radius: var(--radius-card) var(--radius-card) 0 0;">
+            <div class="user-info">
+              <h3 style="font-size: 1.25rem; font-weight: 700;"><i class="fas fa-user-shield"></i> Consola Central del Administrador</h3>
+              <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 4px;">Periodo de Gestión de Facturas Activo | Residencia Los Samanes</div>
+            </div>
+            <div style="display:flex; gap: 8px;">
+              <button id="btnAdminCierreMes" class="btn-primary" style="background: var(--error-color);"><i class="fas fa-calendar-times"></i> Iniciar Nuevo Mes (Reiniciar Todo)</button>
+              <button id="logoutBtnAdmin" class="btn-outline" style="color: white; border-color: white;"><i class="fas fa-sign-out-alt"></i> Salir de Consola</button>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 1.5rem; border-radius: 0 0 var(--radius-card) var(--radius-card); box-shadow: var(--shadow-md); margin-bottom: 1.5rem;">
+            <!-- Metricas de Gestión -->
+            <div class="admin-grid">
+              <div class="admin-card-metric">
+                <h4>Total Recaudado (Fondo de Condominio)</h4>
+                <div class="value" id="admRecaudadoVal">$0.00</div>
+              </div>
+              <div class="admin-card-metric green">
+                <h4>Índice de Solvencia General</h4>
+                <div class="value" id="admSolvenciaVal">0%</div>
+              </div>
+              <div class="admin-card-metric accent">
+                <h4>Propietarios Registrados</h4>
+                <div class="value" id="admPropietariosVal">0</div>
+              </div>
+            </div>
+
+            <div class="admin-split">
+              <!-- Bloque Ajustes Financieros -->
+              <div class="info-panel-card" style="padding: 1.25rem;">
+                <h3 style="color: var(--primary-deep); margin-bottom: 0.75rem;"><i class="fas fa-sliders-h"></i> Parámetros Cobro</h3>
+                <form id="adminRatesForm">
+                  <div class="form-group">
+                    <label>Cuota de Condominio ($ Base)</label>
+                    <input type="number" step="0.01" id="admCuotaBase" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Fondo de Reserva ($)</label>
+                    <input type="number" step="0.01" id="admFondoReserva" required>
+                  </div>
+
+                  <hr style="margin: 1rem 0; border: 0; border-top: 1px dashed #cbdde9;">
+                  <h4 style="color: var(--primary-deep); margin-bottom: 0.5rem;"><i class="fas fa-mobile-alt"></i> Datos Pago Móvil</h4>
+                  <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="text" id="admPmTelefono" required>
+                  </div>
+                  <div class="form-group">
+                    <label>RIF</label>
+                    <input type="text" id="admPmRif" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Banco</label>
+                    <input type="text" id="admPmBanco" required>
+                  </div>
+
+                  <hr style="margin: 1rem 0; border: 0; border-top: 1px dashed #cbdde9;">
+                  <h4 style="color: var(--primary-deep); margin-bottom: 0.5rem;"><i class="fas fa-university"></i> Datos Transferencia</h4>
+                  <div class="form-group">
+                    <label>Titular / Beneficiario</label>
+                    <input type="text" id="admTransAlias" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Número de Cuenta</label>
+                    <input type="text" id="admTransCuenta" required>
+                  </div>
+                  <div class="form-group">
+                    <label>RIF</label>
+                    <input type="text" id="admTransRif" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Banco</label>
+                    <input type="text" id="admTransBanco" required>
+                  </div>
+
+                  <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; background: var(--accent); margin-top: 0.5rem;"><i class="fas fa-save"></i> Guardar Configuración</button>
+                </form>
+                <div id="adminRatesMsg"></div>
+              </div>
+
+              <!-- Listado y control de Propietarios Registrados -->
+              <div class="info-panel-card" style="padding: 1.25rem;">
+                <h3 style="color: var(--primary-deep); margin-bottom: 0.75rem;"><i class="fas fa-users-cog"></i> Censo de Propietarios Activos</h3>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Residente</th>
+                        <th>Cédula / Celular</th>
+                        <th>Unidades Vinculadas</th>
+                        <th>Gestión</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminResidentesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Módulo de Control de Solvencia Global / Manual Override -->
+          <div class="info-panel-card" style="padding: 1.5rem; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-md);">
+            <h3 style="color: var(--primary-deep); margin-bottom: 0.5rem;"><i class="fas fa-toggle-on"></i> Controlador Manual de Solvencias</h3>
+            <p style="font-size: 0.85rem; color: #5a6874; margin-bottom: 1rem;">Haga clic sobre el estatus para alternar (Pagado / Pendiente). En la última columna podrá presionar 'Ver' para auditar el comprobante adjuntado por el propietario.</p>
+            <div class="table-wrapper" style="max-height: 400px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Estructura</th>
+                    <th>Apartamento</th>
+                    <th>Estatus (Presione para alternar)</th>
+                    <th>Comprobante</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOverrideTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Módulo de Historial de Cuotas de Meses Pasados -->
+          <div class="info-panel-card" style="padding: 1.5rem; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-md); margin-top: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; gap: 1rem;">
+              <div>
+                <h3 style="color: var(--primary-deep); margin: 0;"><i class="fas fa-history"></i> Historial de Cuotas de Meses Pasados</h3>
+                <p style="font-size: 0.85rem; color: #5a6874; margin-top: 4px;">Consulte el registro histórico de solvencia de los propietarios en los periodos de gestión anteriores.</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <label style="font-weight: 700; color: var(--primary-deep); font-size: 0.9rem; margin-bottom: 0;">Seleccionar Periodo:</label>
+                <select id="adminHistoryMonthSelect" style="padding: 0.4rem 1.2rem; border-radius: 10px; border: 1px solid var(--primary-soft); background: white; font-weight: 600; color: var(--primary-deep); cursor: pointer;"></select>
+                <button id="btnPrintHistoryTable" class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.85rem; background: var(--accent);" onclick="imprimirTablaHistorial()"><i class="fas fa-print"></i> Imprimir Tabla</button>
+                <button id="btnDownloadHistoryTable" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; color: var(--primary); border-color: var(--primary);" onclick="descargarTablaHistorialCSV()"><i class="fas fa-download"></i> Descargar CSV</button>
+              </div>
+            </div>
+            
+            <div class="table-wrapper" style="max-height: 400px; overflow-y: auto;">
+              <table id="historyTablePrintArea">
+                <thead>
+                  <tr>
+                    <th>Apartamento</th>
+                    <th>Cédula Propietario</th>
+                    <th>Propietario</th>
+                    <th>Monto Cuota ($)</th>
+                    <th>Estatus de Pago</th>
+                  </tr>
+                </thead>
+                <tbody id="adminHistoryTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachAuthEvents() {
+      const loginForm = document.getElementById('loginForm');
+      const forgotLinkContainer = document.getElementById('forgotLinkContainer');
+      let forgotLink = null;
+      let loginFailedAttempts = 0;
+
+      const pwd = document.getElementById('loginPassword'); 
+      const email = document.getElementById('regEmail') || document.getElementById('forgotEmail') || document.getElementById('email');
+      
+      function showForgotLink() {
+        if (forgotLink) return;
+        forgotLink = document.createElement('div');
+        forgotLink.className = 'forgot-link';
+        forgotLink.innerHTML = '<i class="fas fa-question-circle"></i> ¿Olvidaste tu contraseña?';
+        forgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('authDashboardView').classList.add('hidden');
+          document.getElementById('recoveryView').classList.remove('hidden');
+          document.getElementById('recoveryCedula').value = '';
+          document.getElementById('recoveryStep1').classList.remove('hidden');
+          document.getElementById('recoveryStep2').classList.add('hidden');
+          document.getElementById('recoverySearchMsg').innerHTML = '';
+          document.getElementById('recoveryVerifyMsg').innerHTML = '';
+          
+          // Limpiar campos y estados de nueva contraseña en recuperación
+          document.getElementById('recoveryNewPassword').value = '';
+          const recoveryConfirm = document.getElementById('recoveryNewPasswordConfirm');
+          if (recoveryConfirm) recoveryConfirm.value = '';
+          
+          const groupPwd = document.getElementById('groupRecoveryPassword');
+          const groupPwdConfirm = document.getElementById('groupRecoveryPasswordConfirm');
+          const feedPwdConfirm = document.getElementById('feedbackRecoveryPasswordConfirm');
+          if (groupPwd) groupPwd.className = 'form-group';
+          if (groupPwdConfirm) groupPwdConfirm.className = 'form-group';
+          if (feedPwdConfirm) feedPwdConfirm.innerHTML = '';
+          
+          updateRecoveryPasswordBar({ score: 0, text: "Demasiado Corta", color: "#e1e8ed" });
+        });
+        forgotLinkContainer.appendChild(forgotLink);
+      }
+
+      function hideForgotLink() {
+        if (forgotLink) {
+          forgotLink.remove();
+          forgotLink = null;
+        }
+      }
+      // Manejador del formulario de Login conectado a tu Backend PHP
+      document.addEventListener('submit', function(e) {
+        if (e.target && e.target.id === 'loginForm') {
+          e.preventDefault(); // Evita que la página se recargue
+
+          // Capturar inputs del formulario
+          const identifier = document.getElementById('loginIdentifier').value.trim();
+          const password = document.getElementById('loginPassword').value;
+          const loginMessage = document.getElementById('loginMessage');
+
+          // Limpiar alertas previas
+          if (loginMessage) {
+            loginMessage.className = 'message';
+            loginMessage.textContent = '';
+          }
+
+          // Validación rápida de front-end antes de disparar la petición
+          if (!identifier || !password) {
+            if (loginMessage) {
+              loginMessage.className = 'message error';
+              loginMessage.textContent = 'Por favor, introduce tu usuario/cédula y contraseña.';
+            }
+            return;
+          }
+
+          // 1. Verificación Especial: Cuenta de Administrador Central en el Cliente (Bypass local)
+          if (identifier === "admin" && password === "Admin123!") {
+            loginFailedAttempts = 0;
+            hideForgotLink();
+            currentUser = { rol: 'admin', nombre: 'Admin', apellido: 'General', username: 'admin', unidades: [] };
+            if (loginMessage) {
+              loginMessage.className = 'message success';
+              loginMessage.textContent = '¡Acceso de Administrador concedido! Cargando consola...';
+            }
+            setTimeout(() => {
+              switchView('authDashboardView');
+            }, 1200);
+            return;
+          }
+
+          // 2. Verificación Estándar: Consulta al Servidor (MySQL)
+          fetch('login.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              identifier: identifier,
+              password: password
+            })
+          })
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Error en la comunicación con el servidor');
+            }
+            return response.json();
+          })
+          .then(data => {
+            if (data.ok) {
+              if (loginMessage) {
+                loginMessage.className = 'message success';
+                loginMessage.textContent = '¡Acceso concedido! Cargando panel...';
+              }
+
+              // Guardamos 'data.usuario' que contiene la info real devuelta por el PHP
+              currentUser = data.usuario; 
+              
+              // Si el backend reporta que es admin, le fijamos el rol
+              if (currentUser.username === 'admin' || currentUser.rol === 'admin') {
+                currentUser.rol = 'admin';
+              }
+              
+              // Resetear contador de fallos
+              loginFailedAttempts = 0;
+              hideForgotLink();
+
+              setTimeout(() => {
+                // Cambiar la vista interna del sistema (switchView maneja los roles)
+                switchView('authDashboardView');
+              }, 1200);
+
+            } else {
+              loginFailedAttempts++;
+              if (loginFailedAttempts >= 2) {
+                showForgotLink();
+              }
+              if (loginMessage) {
+                loginMessage.className = 'message error';
+                loginMessage.textContent = data.msg || 'Credenciales inválidas.';
+              }
+            }
+          })
+          .catch(error => {
+            console.error("Error en el login:", error);
+            if (loginMessage) {
+              loginMessage.className = 'message error';
+              loginMessage.textContent = 'Hubo un problema de red al conectar con el servidor.';
+            }
+          });
+        }
+      });
+
+      // Registro con validación final      
+      const formularioRegistro = document.getElementById('registerForm'); 
+
+      if (formularioRegistro) {
+        formularioRegistro.addEventListener('submit', function(event) {
+          // 1. Evitamos que la página se recargue sola
+          event.preventDefault(); 
+          
+          console.log("¡El usuario hizo clic en Registrar! Capturando datos en este preciso milisegundo...");
+
+          // 2. CAPTURAMOS LAS UNIDADES EN TIEMPO REAL (Justo ahora que hizo clic)
+          let arrayUnidades = [];
+          const isMulti = document.querySelector('input[name="multiApartamento"]:checked').value === 'si';
+
+          if (isMulti) {
+            arrayUnidades = tempSelectedUnits.map(un => ({ id: un.id }));
+          } else {
+            const tipoInmueble = document.getElementById('tipoUnidad').value;
+            if (tipoInmueble === 'standard') {
+              const piso = document.getElementById('regPiso').value;     
+              const depto = document.getElementById('regNumero').value;  
+              arrayUnidades.push({ id: `P${piso}-D${depto}` });          
+            } else {
+              const ph = document.getElementById('regPH').value;
+              arrayUnidades.push({ id: `PH-${ph}` });
+            }
+          }
+
+          // 3. ARMAMOS EL OBJETO CON LOS DATOS QUE ESCRIBIÓ EL USUARIO
+          const datosRegistro = {
+            cedula: document.getElementById('regCedula').value.trim(),
+            nombre: document.getElementById('regNombre').value.trim(),
+            apellido: document.getElementById('regApellido').value.trim(),
+            unidades: arrayUnidades, 
+            username: document.getElementById('regUsername').value.trim(),
+            password: document.getElementById('regPassword').value, 
+            email: document.getElementById('regEmail').value.trim(),
+            telefono: document.getElementById('regTelefono').value.trim(),
+            serieFav: document.getElementById('regSerie').value.trim(),
+            colorFav: document.getElementById('regColor').value.trim(),
+            apellidoMadre: document.getElementById('regApellidoMadre').value.trim(),
+            nombreMascota: document.getElementById('regMascota').value.trim()
+          };
+
+          // Verificación en consola antes de enviar
+          console.log("Paquete listo para enviar a Los Samanes:", datosRegistro);
+
+          const regMsg = document.getElementById('registerMessage');
+          if (regMsg) {
+            regMsg.className = 'message';
+            regMsg.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando registro...';
+          }
+
+          // 4. ENVIAR AL SERVIDOR
+          fetch('registro.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(datosRegistro)
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.ok) {
+              if (regMsg) {
+                regMsg.className = 'message success';
+                regMsg.innerHTML = `<i class="fas fa-check-circle"></i> ${data.msg}`;
+              }
+              cargarDatosPublicos();
+              setTimeout(() => {
+                formularioRegistro.reset();
+                document.querySelector('.tab-btn[data-tab="login"]').click();
+              }, 2000);
+            } else {
+              if (regMsg) {
+                regMsg.className = 'message error';
+                regMsg.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${data.msg}`;
+              }
+            }
+          })
+          .catch(error => {
+            console.error("Error en la petición:", error);
+            if (regMsg) {
+              regMsg.className = 'message error';
+              regMsg.innerHTML = '<i class="fas fa-wifi"></i> Error de conexión con el servidor.';
+            }
+          });
+        });
+      }
+
+      // Botón verificar correo electrónico
+      document.getElementById('verifyEmailBtn')?.addEventListener('click', () => {
+        const email = document.getElementById('regEmail').value.trim();
+        const emailStatus = document.getElementById('feedbackEmail');
+        const parent = document.getElementById('groupEmail');
+        
+        if (validarEmail(email)) {
+          parent.classList.remove('error-validated');
+          parent.classList.add('success-validated');
+          emailStatus.className = "form-feedback-text success";
+          emailStatus.innerHTML = '<i class="fas fa-check"></i> El correo ingresado es válido.';
+        } else {
+          parent.classList.remove('success-validated');
+          parent.classList.add('error-validated');
+          emailStatus.className = "form-feedback-text error";
+          emailStatus.innerHTML = '<i class="fas fa-times"></i> Ingrese una dirección de correo válida.';
+        }
+      });
+
+      // Toggles visuales de visualización de contraseña usando delegación de eventos
+      document.addEventListener('click', function(e) {
+        const toggleBtn = e.target.closest('.toggle-password');
+        if (toggleBtn) {
+          e.preventDefault();
+          const targetId = toggleBtn.getAttribute('data-target');
+          const input = document.getElementById(targetId);
+          if (input) {
+            if (input.type === 'password') {
+              input.type = 'text';
+              toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+              input.type = 'password';
+              toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+          }
+        }
+      });
+
+      // Cambio de tabs login / registro
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const loginPanel = document.getElementById('loginPanel');
+      const registerPanel = document.getElementById('registerPanel');
+      
+      tabBtns.forEach(btn => btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (tab === 'login') {
+          loginPanel.classList.remove('hidden');
+          registerPanel.classList.add('hidden');
+        } else {
+          loginPanel.classList.add('hidden');
+          registerPanel.classList.remove('hidden');
+          resetWizard();
+        }
+        loginFailedAttempts = 0;
+        hideForgotLink();
+        document.getElementById('loginMessage').innerHTML = '';
+      }));
+    }
+
+    let currentRegStep = 1;
+
+    function resetWizard() {
+      currentRegStep = 1;
+      tempSelectedUnits = [];
+      showWizardStep(1);
+    }
+
+    function showWizardStep(step) {
+      document.getElementById('stepPanel1').classList.add('hidden');
+      document.getElementById('stepPanel2').classList.add('hidden');
+      document.getElementById('stepPanel3').classList.add('hidden');
+      
+      document.getElementById('stepIndicator1').className = "wizard-step-indicator";
+      document.getElementById('stepIndicator2').className = "wizard-step-indicator";
+      document.getElementById('stepIndicator3').className = "wizard-step-indicator";
+
+      document.getElementById(`stepPanel${step}`).classList.remove('hidden');
+      
+      for(let s = 1; s <= 3; s++) {
+        const indicator = document.getElementById(`stepIndicator${s}`);
+        if (s < step) {
+          indicator.classList.add('completed');
+          indicator.innerHTML = '<i class="fas fa-check"></i>';
+        } else if (s === step) {
+          indicator.classList.add('active');
+          indicator.innerHTML = s;
+        } else {
+          indicator.innerHTML = s;
+        }
+      }
+      currentRegStep = step;
+    }
+
+    function initRegistrationWizard() {
+      // Navegación de botones
+      document.getElementById('btnNext1').onclick = () => {
+        if (validateStep1()) {
+          showWizardStep(2);
+          checkOccupancySingle();
+          renderMultiUnitsList();
+        }
+      };
+      
+      document.getElementById('btnPrev2').onclick = () => showWizardStep(1);
+      
+      document.getElementById('btnNext2').onclick = () => {
+        if (validateStep2()) {
+          showWizardStep(3);
+        }
+      };
+      
+      document.getElementById('btnPrev3').onclick = () => showWizardStep(2);
+
+      setupRealTimeValidation();
+    }
+
+    function setupRealTimeValidation() {
+      // Cédula
+      const inputCedula = document.getElementById('regCedula');
+      inputCedula.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        const group = document.getElementById('groupCedula');
+        const feed = document.getElementById('feedbackCedula');
+        if (validarCedula(this.value)) {
+          if (usuariosRegistrados.some(u => u.cedula === this.value)) {
+            setValidationState(group, feed, false, "Esta cédula ya se encuentra registrada en el condominio.");
+          } else {
+            setValidationState(group, feed, true, "Cédula correcta y disponible.");
+          }
+        } else {
+          setValidationState(group, feed, false, "Debe ingresar exactamente 8 dígitos.");
+        }
+      });
+
+      // Nombre
+      const inputNombre = document.getElementById('regNombre');
+      inputNombre.addEventListener('input', function() {
+        const group = document.getElementById('groupNombre');
+        const feed = document.getElementById('feedbackNombre');
+        if (validarNombreReal(this.value)) {
+          setValidationState(group, feed, true, "Nombre válido.");
+        } else {
+          setValidationState(group, feed, false, "Use letras reales (sin números o repeticiones exageradas).");
+        }
+      });
+
+      // Apellido
+      const inputApellido = document.getElementById('regApellido');
+      inputApellido.addEventListener('input', function() {
+        const group = document.getElementById('groupApellido');
+        const feed = document.getElementById('feedbackApellido');
+        if (validarNombreReal(this.value)) {
+          setValidationState(group, feed, true, "Apellido válido.");
+        } else {
+          setValidationState(group, feed, false, "Use apellido real.");
+        }
+      });
+
+      // Teléfono
+      const inputTel = document.getElementById('regTelefono');
+      inputTel.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        const group = document.getElementById('groupTelefono');
+        const feed = document.getElementById('feedbackTelefono');
+        if (validarTelefonoVzla(this.value)) {
+          setValidationState(group, feed, true, "Formato telefónico correcto.");
+        } else {
+          setValidationState(group, feed, false, "Utilice un formato venezolano válido (0412, 0414, etc.) + 7 números.");
+        }
+      });
+
+      // Correo
+      const inputMail = document.getElementById('regEmail');
+      inputMail.addEventListener('input', function() {
+        const group = document.getElementById('groupEmail');
+        const feed = document.getElementById('feedbackEmail');
+        if (validarEmail(this.value)) {
+          if (usuariosRegistrados.some(u => u.email === this.value)) {
+            setValidationState(group, feed, false, "Este correo ya está registrado.");
+          } else {
+            setValidationState(group, feed, true, "Formato de correo correcto. Presione 'Validar'.");
+          }
+        } else {
+          setValidationState(group, feed, false, "Se requiere una dirección de correo válida.");
+        }
+      });
+
+      // CONTROL DE INTERFAZ SINGLE / MULTI APARTAMENTO (PASO 2)
+      const radioMulti = document.querySelectorAll('input[name="multiApartamento"]');
+      radioMulti.forEach(radio => {
+        radio.addEventListener('change', function() {
+          const isMulti = this.value === 'si';
+          const singleContainer = document.getElementById('singleUnitSelectionContainer');
+          const multiContainer = document.getElementById('multiUnitSelectionContainer');
+          
+          if (isMulti) {
+            singleContainer.classList.add('hidden');
+            multiContainer.classList.remove('hidden');
+          } else {
+            singleContainer.classList.remove('hidden');
+            multiContainer.classList.add('hidden');
+            checkOccupancySingle();
+          }
+        });
+      });
+
+      // CONTROL DE INTERFAZ SINGLE UNIT
+      const tipoU = document.getElementById('tipoUnidad');
+      const stdGroup = document.getElementById('standardInputs');
+      const phGroup = document.getElementById('phInputs');
+      
+      tipoU.addEventListener('change', function() {
+        if (this.value === 'standard') {
+          stdGroup.classList.remove('hidden');
+          phGroup.classList.add('hidden');
+        } else {
+          stdGroup.classList.add('hidden');
+          phGroup.classList.remove('hidden');
+        }
+        checkOccupancySingle();
+      });
+
+      document.getElementById('regPiso').addEventListener('change', checkOccupancySingle);
+      document.getElementById('regNumero').addEventListener('change', checkOccupancySingle);
+      document.getElementById('regPH').addEventListener('change', checkOccupancySingle);
+
+      // CONTROL DE INTERFAZ MULTI-UNIT SELECTION
+      const tipoUMulti = document.getElementById('tipoUnidadMulti');
+      const stdGroupMulti = document.getElementById('standardInputsMulti');
+      const phGroupMulti = document.getElementById('phInputsMulti');
+      
+      tipoUMulti.addEventListener('change', function() {
+        if (this.value === 'standard') {
+          stdGroupMulti.classList.remove('hidden');
+          phGroupMulti.classList.add('hidden');
+        } else {
+          stdGroupMulti.classList.add('hidden');
+          phGroupMulti.classList.remove('hidden');
+        }
+      });
+
+      // Evento de Añadir Apartamento a la Lista
+      document.getElementById('btnAddMultiUnit').onclick = () => {
+        const tipo = tipoUMulti.value;
+        let unitId = "";
+        let display = "";
+        let pisoVal = "";
+        let deptoVal = "";
+
+        if (tipo === 'standard') {
+          const p = document.getElementById('regPisoMulti').value;
+          const d = document.getElementById('regNumeroMulti').value;
+          unitId = `P${p}-D${d}`;
+          display = `Piso ${p} - Depto ${d}`;
+          pisoVal = parseInt(p);
+          deptoVal = parseInt(d);
+        } else {
+          const ph = document.getElementById('regPHMulti').value;
+          unitId = `PH-${ph}`;
+          display = `Penthouse ${ph}`;
+          pisoVal = 'PH';
+          deptoVal = ph;
+        }
+
+        const alertBox = document.getElementById('multiOccupancyAlert');
+        alertBox.classList.add('hidden');
+
+        // Validar si ya está en la lista temporal de registro
+        if (tempSelectedUnits.some(un => un.id === unitId)) {
+          alertBox.className = "message error";
+          alertBox.innerHTML = `<i class="fas fa-times-circle"></i> Ya has agregado la unidad <strong>${display}</strong> a tu lista actual.`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        // Validar si está ocupado por otro residente registrado
+        if (isUnitOccupied(unitId)) {
+          alertBox.className = "message error";
+          alertBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> La unidad <strong>${display}</strong> ya está habitada/registrada por otro propietario.`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        // Añadir a la lista temporal
+        tempSelectedUnits.push({
+          id: unitId,
+          display: display,
+          piso: pisoVal,
+          depto: deptoVal,
+          tipo: tipo
+        });
+
+        renderMultiUnitsList();
+      };
+
+      // Credenciales de acceso (Paso 3)
+      const inputUser = document.getElementById('regUsername');
+      inputUser.addEventListener('input', function() {
+        const group = document.getElementById('groupUsername');
+        const feed = document.getElementById('feedbackUsername');
+        if (validarUsername(this.value)) {
+          if (usuariosRegistrados.some(u => u.username === this.value)) {
+            setValidationState(group, feed, false, "Este nombre de usuario ya está ocupado.");
+          } else {
+            setValidationState(group, feed, true, "Nombre de usuario disponible.");
+          }
+        } else {
+          setValidationState(group, feed, false, "Debe tener 5-25 caracteres (solo letras, números y guión bajo).");
+        }
+      });
+
+      const inputPwd = document.getElementById('regPassword');
+      const inputPwdConfirm = document.getElementById('regPasswordConfirm');
+
+      inputPwd.addEventListener('input', function() {
+        const strength = evaluatePasswordStrength(this.value);
+        updatePasswordBar(strength);
+        
+        const group = document.getElementById('groupPassword');
+        if (validarPasswordSegura(this.value)) {
+          group.classList.remove('error-validated');
+          group.classList.add('success-validated');
+        } else {
+          group.classList.remove('success-validated');
+          group.classList.add('error-validated');
+        }
+        checkPasswordsMatch();
+      });
+
+      inputPwdConfirm.addEventListener('input', checkPasswordsMatch);
+    }
+
+    function renderMultiUnitsList() {
+      const container = document.getElementById('addedUnitsList');
+      if (!container) return;
+      container.innerHTML = "";
+
+      if (tempSelectedUnits.length === 0) {
+        container.innerHTML = `<span style="color: var(--text-gray); font-size: 0.85rem; font-style: italic;" id="noUnitsPlaceholder">No ha agregado ningún apartamento aún.</span>`;
+        return;
+      }
+
+      tempSelectedUnits.forEach((un, idx) => {
+        const chip = document.createElement('div');
+        chip.className = "apartment-chip";
+        chip.innerHTML = `
+          <span>${un.display}</span>
+          <button type="button" onclick="removeMultiUnitFromReg(${idx})" title="Eliminar">&times;</button>
+        `;
+        container.appendChild(chip);
+      });
+    }
+
+    window.removeMultiUnitFromReg = function(index) {
+      tempSelectedUnits.splice(index, 1);
+      renderMultiUnitsList();
+    };
+
+    function checkPasswordsMatch() {
+      const p1 = document.getElementById('regPassword').value;
+      const p2 = document.getElementById('regPasswordConfirm').value;
+      const group = document.getElementById('groupPasswordConfirm');
+      const feed = document.getElementById('feedbackPasswordConfirm');
+
+      if (p2 === "") {
+        group.classList.remove('success-validated', 'error-validated');
+        feed.innerHTML = "";
+        return;
+      }
+
+      if (p1 === p2) {
+        setValidationState(group, feed, true, "Las contraseñas coinciden.");
+      } else {
+        setValidationState(group, feed, false, "Las contraseñas ingresadas no coinciden.");
+      }
+    }
+
+    function evaluatePasswordStrength(pwd) {
+      if (pwd.length === 0) return { score: 0, text: "Demasiado Corta", color: "#e1e8ed" };
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[!@#$%^&*(),.?":{}|<>]/.test(pwd)) score++;
+      
+      const freq = {};
+      let matchesRepetidos = false;
+      for (let ch of pwd) {
+        freq[ch] = (freq[ch] || 0) + 1;
+        if (freq[ch] > 3) matchesRepetidos = true;
+      }
+      if (matchesRepetidos && score > 0) score--;
+
+      if (pwd.length < 8) {
+        return { score: 1, text: "Débil (Contraseña Corta)", color: varColor(1) };
+      }
+
+      return { score: score, text: labelStr(score), color: varColor(score) };
+    }
+
+    function labelStr(score) {
+      if (score <= 1) return "Insegura";
+      if (score === 2) return "Baja / Regular";
+      if (score === 3) return "Media / Aceptable";
+      return "Fuerte y Segura";
+    }
+
+    function varColor(score) {
+      if (score <= 1) return "#d32f2f";
+      if (score === 2) return "#f57c00";
+      if (score === 3) return "#fbc02d";
+      return "#2e7d32";
+    }
+
+    function updatePasswordBar(strength) {
+      const bar = document.getElementById('strengthBarProgress');
+      const label = document.getElementById('strengthLabel');
+      if (!bar) return;
+      
+      const pct = (strength.score / 4) * 100;
+      bar.style.width = pct + "%";
+      bar.style.backgroundColor = strength.color;
+      label.innerText = "Fuerza de Contraseña: " + strength.text;
+      label.style.color = strength.color;
+    }
+
+    function setValidationState(group, feed, isSuccess, message) {
+      if (!group || !feed) return;
+      if (isSuccess) {
+        group.classList.remove('error-validated');
+        group.classList.add('success-validated');
+        feed.className = "form-feedback-text success";
+        feed.innerHTML = `<i class="fas fa-check"></i> ${message}`;
+      } else {
+        group.classList.remove('success-validated');
+        group.classList.add('error-validated');
+        feed.className = "form-feedback-text error";
+        feed.innerHTML = `<i class="fas fa-times"></i> ${message}`;
+      }
+    }
+
+    function validateStep1() {
+      const c = document.getElementById('regCedula').value;
+      const nom = document.getElementById('regNombre').value;
+      const ap = document.getElementById('regApellido').value;
+      const tel = document.getElementById('regTelefono').value;
+      const em = document.getElementById('regEmail').value;
+
+      if (!validarCedula(c) || usuariosRegistrados.some(u => u.cedula === c)) {
+        alert("Por favor ingrese una Cédula de 8 dígitos libre.");
+        return false;
+      }
+      if (!validarNombreReal(nom) || !validarNombreReal(ap)) {
+        alert("Valide el nombre y apellido. Deben ser letras reales.");
+        return false;
+      }
+      if (!validarTelefonoVzla(tel)) {
+        alert("Valide su número telefónico.");
+        return false;
+      }
+      if (!validarEmail(em) || usuariosRegistrados.some(u => u.email === em)) {
+        alert("Se requiere un correo electrónico válido y único.");
+        return false;
+      }
+      return true;
+    }
+
+    function checkOccupancySingle() {
+      const isMulti = document.querySelector('input[name="multiApartamento"]:checked').value === 'si';
+      if (isMulti) return;
+
+      const tipo = document.getElementById('tipoUnidad').value;
+      let targetId = "";
+      let label = "";
+
+      if (tipo === 'standard') {
+        const p = document.getElementById('regPiso').value;
+        const d = document.getElementById('regNumero').value;
+        targetId = `P${p}-D${d}`;
+        label = `Piso ${p} - Departamento ${d}`;
+      } else {
+        const ph = document.getElementById('regPH').value;
+        targetId = `PH-${ph}`;
+        label = `Penthouse ${ph}`;
+      }
+
+      const alertBox = document.getElementById('occupancyAlert');
+      const isOccupied = isUnitOccupied(targetId);
+      
+      if (isOccupied) {
+        alertBox.className = "message error";
+        alertBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> La unidad <strong>${label}</strong> se encuentra ocupada. Seleccione otra.`;
+      } else {
+        alertBox.className = "message success";
+        alertBox.innerHTML = `<i class="fas fa-check-circle"></i> La unidad <strong>${label}</strong> está disponible para su registro.`;
+      }
+    }
+
+    function validateStep2() {
+      const isMulti = document.querySelector('input[name="multiApartamento"]:checked').value === 'si';
+      
+      if (!isMulti) {
+        const tipo = document.getElementById('tipoUnidad').value;
+        let targetId = "";
+        let label = "";
+
+        if (tipo === 'standard') {
+          const p = document.getElementById('regPiso').value;
+          const d = document.getElementById('regNumero').value;
+          targetId = `P${p}-D${d}`;
+          label = `Piso ${p} - Depto ${d}`;
+        } else {
+          const ph = document.getElementById('regPH').value;
+          targetId = `PH-${ph}`;
+          label = `Penthouse ${ph}`;
+        }
+
+        if (isUnitOccupied(targetId)) {
+          alert(`La unidad ${label} ya se encuentra ocupada por otro residente. Por favor, elija un apartamento libre.`);
+          return false;
+        }
+        return true;
+      } else {
+        if (tempSelectedUnits.length === 0) {
+          alert("Debe agregar por lo menos un apartamento a su propiedad para continuar.");
+          return false;
+        }
+        return true;
+      }
+    }
+
+    // Registro del Propietario en BD con Multi-Apartamentos
+    function registrarUsuario(cedula, nombre, apellido, arrayUnidades, username, password, email, telefono, serieFav, colorFav, apellidoMadre, nombreMascota) {
+      if (usuariosRegistrados.some(u => u.cedula === cedula)) return { ok: false, msg: "Cédula ya registrada en la base de datos." };
+      if (usuariosRegistrados.some(u => u.username === username)) return { ok: false, msg: "El nombre de usuario ya está reservado." };
+      if (usuariosRegistrados.some(u => u.email === email)) return { ok: false, msg: "El correo electrónico ya fue ocupado." };
+
+      // Validar colisión de ocupación para todo el arreglo de unidades
+      for (let un of arrayUnidades) {
+        if (isUnitOccupied(un.id)) {
+          return { ok: false, msg: `La unidad ${un.display} ya se encuentra ocupada.` };
+        }
+      }
+
+      const nuevo = {
+        cedula, nombre, apellido, unidades: arrayUnidades, username, password, email, telefono,
+        serieFav, colorFav, apellidoMadre, nombreMascota, ip: generarIp()
+      };
+      
+      usuariosRegistrados.push(nuevo);
+      saveUsers();
+      return { ok: true, usuario: nuevo };
+    }
+
+    document.getElementById('searchUserBtn').addEventListener('click', () => {
+      const cedula = document.getElementById('recoveryCedula').value.trim();
+      const s1Msg = document.getElementById('recoverySearchMsg');
+      
+      if (!cedula) {
+        s1Msg.innerHTML = '<div class="message error">Por favor, ingrese su cédula.</div>';
+        return;
+      }
+
+      s1Msg.innerHTML = '<div class="message"><i class="fas fa-spinner fa-spin"></i> Buscando...</div>';
+
+      fetch('recuperar.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'search',
+          cedula: cedula
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.ok) {
+          s1Msg.innerHTML = '<div class="message success">Propietario encontrado. Responda sus preguntas de seguridad a continuación.</div>';
+          document.getElementById('recoveryStep2').classList.remove('hidden');
+          document.getElementById('verifyRecoveryBtn').dataset.userCedula = cedula;
+        } else {
+          s1Msg.innerHTML = `<div class="message error">${data.msg}</div>`;
+          document.getElementById('recoveryStep2').classList.add('hidden');
+        }
+      })
+      .catch(error => {
+        console.error("Error en búsqueda:", error);
+        s1Msg.innerHTML = '<div class="message error"><i class="fas fa-wifi"></i> Error de conexión con el servidor.</div>';
+      });
+    });
+
+    document.getElementById('verifyRecoveryBtn').addEventListener('click', function() {
+      const cedula = this.dataset.userCedula;
+      const s2Msg = document.getElementById('recoveryVerifyMsg');
+      const newPassword = document.getElementById('recoveryNewPassword').value;
+      const newPasswordConfirm = document.getElementById('recoveryNewPasswordConfirm').value;
+
+      // Validar respuestas obligatorias
+      const answers = {
+        serie: document.getElementById('ansSerieRec').value.trim(),
+        color: document.getElementById('ansColorRec').value.trim(),
+        madre: document.getElementById('ansMadreRec').value.trim(),
+        mascota: document.getElementById('ansMascotaRec').value.trim()
+      };
+
+      if (!answers.serie || !answers.color || !answers.madre || !answers.mascota) {
+        s2Msg.innerHTML = '<div class="message error">Por favor, conteste todas las preguntas de seguridad.</div>';
+        return;
+      }
+
+      // Validar si la contraseña es segura
+      if (!validarPasswordSegura(newPassword)) {
+        s2Msg.innerHTML = '<div class="message error">La contraseña ingresada no cumple con los requisitos de seguridad obligatorios.</div>';
+        return;
+      }
+
+      // Validar si las contraseñas coinciden
+      if (newPassword !== newPasswordConfirm) {
+        s2Msg.innerHTML = '<div class="message error">Las contraseñas ingresadas no coinciden.</div>';
+        return;
+      }
+
+      s2Msg.innerHTML = '<div class="message"><i class="fas fa-spinner fa-spin"></i> Verificando respuestas...</div>';
+
+      fetch('recuperar.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'verify',
+          cedula: cedula,
+          answers: answers,
+          new_password: newPassword
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.ok) {
+          s2Msg.innerHTML = `<div class="message success">${data.msg}</div>`;
+          setTimeout(() => {
+            // Limpiar campos de recuperación
+            document.getElementById('recoveryCedula').value = '';
+            document.getElementById('ansSerieRec').value = '';
+            document.getElementById('ansColorRec').value = '';
+            document.getElementById('ansMadreRec').value = '';
+            document.getElementById('ansMascotaRec').value = '';
+            document.getElementById('recoveryNewPassword').value = '';
+            document.getElementById('recoveryNewPasswordConfirm').value = '';
+            
+            // Limpiar validaciones y fuerza de contraseña
+            document.getElementById('groupRecoveryPassword').className = 'form-group';
+            document.getElementById('groupRecoveryPasswordConfirm').className = 'form-group';
+            document.getElementById('feedbackRecoveryPasswordConfirm').innerHTML = '';
+            updateRecoveryPasswordBar({ score: 0, text: "Demasiado Corta", color: "#e1e8ed" });
+            
+            // Ocultar recuperación e ir al login
+            document.getElementById('recoveryView').classList.add('hidden');
+            switchView('authDashboardView');
+            const lTab = document.querySelector('.tab-btn[data-tab="login"]');
+            if (lTab) lTab.click();
+          }, 3000);
+        } else {
+          s2Msg.innerHTML = `<div class="message error">${data.msg}</div>`;
+        }
+      })
+      .catch(error => {
+        console.error("Error en verificación:", error);
+        s2Msg.innerHTML = '<div class="message error"><i class="fas fa-wifi"></i> Error de conexión con el servidor.</div>';
+      });
+    });
+
+    document.getElementById('cancelRecoveryBtn').addEventListener('click', () => {
+      document.getElementById('recoveryView').classList.add('hidden');
+      switchView('publicView');
+    });
+
+    // --- Nuevas funciones y validaciones para Recuperación de Contraseña ---
+    const recoveryInputPwd = document.getElementById('recoveryNewPassword');
+    const recoveryInputPwdConfirm = document.getElementById('recoveryNewPasswordConfirm');
+
+    if (recoveryInputPwd) {
+      recoveryInputPwd.addEventListener('input', function() {
+        const strength = evaluatePasswordStrength(this.value);
+        updateRecoveryPasswordBar(strength);
+        
+        const group = document.getElementById('groupRecoveryPassword');
+        if (validarPasswordSegura(this.value)) {
+          group.classList.remove('error-validated');
+          group.classList.add('success-validated');
+        } else {
+          group.classList.remove('success-validated');
+          group.classList.add('error-validated');
+        }
+        checkRecoveryPasswordsMatch();
+      });
+    }
+
+    if (recoveryInputPwdConfirm) {
+      recoveryInputPwdConfirm.addEventListener('input', checkRecoveryPasswordsMatch);
+    }
+
+    function checkRecoveryPasswordsMatch() {
+      const p1 = document.getElementById('recoveryNewPassword').value;
+      const p2 = document.getElementById('recoveryNewPasswordConfirm').value;
+      const group = document.getElementById('groupRecoveryPasswordConfirm');
+      const feed = document.getElementById('feedbackRecoveryPasswordConfirm');
+      if (!group || !feed) return;
+
+      if (p2 === "") {
+        group.classList.remove('success-validated', 'error-validated');
+        feed.innerHTML = "";
+        return;
+      }
+
+      if (p1 === p2) {
+        setValidationState(group, feed, true, "Las contraseñas coinciden.");
+      } else {
+        setValidationState(group, feed, false, "Las contraseñas ingresadas no coinciden.");
+      }
+    }
+
+    function updateRecoveryPasswordBar(strength) {
+      const bar = document.getElementById('recoveryStrengthBarProgress');
+      const label = document.getElementById('recoveryStrengthLabel');
+      if (!bar) return;
+      
+      const pct = (strength.score / 4) * 100;
+      bar.style.width = pct + "%";
+      bar.style.backgroundColor = strength.color;
+      label.innerText = "Fuerza de Contraseña: " + strength.text;
+      label.style.color = strength.color;
+    }
+
+    function renderizarTabla() {
+      const tbody = document.getElementById('tablaBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      
+      todasUnidades.forEach(u => {
+        const pagado = pagosEstado[u.id];
+        const statusBadge = pagado 
+          ? `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Cancelado</span>`
+          : `<span class="status-badge pending"><i class="fas fa-hourglass-half"></i> Pendiente</span>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${u.piso === 'PH' ? 'PH' : 'Piso ' + u.piso}</strong></td>
+            <td>${u.display.includes('Penthouse') ? u.display : 'Depto ' + u.depto}</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      });
+
+      const totalUnidades = todasUnidades.length;
+      const canceladas = Object.values(pagosEstado).filter(v => v).length;
+      const resumen = document.getElementById('statsResumen');
+      if (resumen) {
+        resumen.innerHTML = `<i class="fas fa-chart-pie" style="color: var(--primary);"></i> Balance General del Mes: <strong>${canceladas}</strong> canceladas de un total de <strong>${totalUnidades}</strong> unidades habitacionales en el edificio.`;
+      }
+    }
+
+    function actualizarDashboard() {
+      if (!currentUser) return;
+
+      // Actualizar el costo de la alícuota en tiempo real
+      const costParagraph = document.getElementById('residentCuotaCost');
+      if (costParagraph) {
+        costParagraph.innerHTML = `Costo de Alícuota por apartamento: $${configCondominio.cuotaBase.toFixed(2)} + reserva $${configCondominio.fondoReserva.toFixed(2)} = <strong style="color: var(--primary); font-size: 1.15rem;">$${(configCondominio.cuotaBase + configCondominio.fondoReserva).toFixed(2)}</strong>`;
+      }
+
+      // Calcular el total pendiente a pagar
+      const totalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+      const pendientes = currentUser.unidades.filter(un => !pagosEstado[un.id]);
+      const totalPendiente = pendientes.length * totalUnitario;
+      
+      const totalToPayAmountEl = document.getElementById('totalToPayAmount');
+      const totalToPaySubtitleEl = document.getElementById('totalToPaySubtitle');
+      if (totalToPayAmountEl) {
+        totalToPayAmountEl.innerText = `$${totalPendiente.toFixed(2)}`;
+      }
+      if (totalToPaySubtitleEl) {
+        if (pendientes.length === 0) {
+          totalToPaySubtitleEl.innerText = "¡Felicidades! Se encuentra al día con todas sus unidades.";
+          if (totalToPayAmountEl && totalToPayAmountEl.parentElement) {
+            totalToPayAmountEl.parentElement.style.background = "linear-gradient(135deg, #1e4620, #2e7d32)"; // Banner verde
+          }
+        } else {
+          totalToPaySubtitleEl.innerText = `Corresponde a ${pendientes.length} apartamento(s) pendiente(s).`;
+          if (totalToPayAmountEl && totalToPayAmountEl.parentElement) {
+            totalToPayAmountEl.parentElement.style.background = "linear-gradient(135deg, var(--primary-deep), var(--primary))"; // Banner azul
+          }
+        }
+      }
+
+      // Obtener display de las unidades del propietario actual
+      let displayLoc = "";
+      if (currentUser.unidades && currentUser.unidades.length > 0) {
+        displayLoc = currentUser.unidades.map(un => un.display || un.id).join(", ");
+      } else if (currentUser.displayUnidad) {
+        displayLoc = currentUser.displayUnidad;
+        currentUser.unidades = [{ id: currentUser.unidadId, display: currentUser.displayUnidad }];
+      }
+
+      document.getElementById('userInfoPanel').innerHTML = `
+        <i class="fas fa-id-card"></i> ${currentUser.nombre} ${currentUser.apellido} | 
+        <strong>Ubicación(es):</strong> ${displayLoc} | 
+        <strong>Cédula:</strong> ${currentUser.cedula} | 
+        <strong>IP Segura:</strong> ${currentUser.ip || 'N/A'}
+      `;
+      
+      // Renderizar el bloque de estados individuales
+      const estadoBlock = document.getElementById('miEstadoPago');
+      if (estadoBlock) {
+        estadoBlock.innerHTML = "";
+        currentUser.unidades.forEach(un => {
+          const pagado = pagosEstado[un.id];
+          let badge = `<span class="status-badge pending"><i class="fas fa-exclamation-circle"></i> Pago Pendiente</span>`;
+          if (pagado === true) {
+            badge = `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Solventado con éxito</span>`;
+          } else if (pagado === 'revision') {
+            badge = `<span class="status-badge review"><i class="fas fa-hourglass-half"></i> Pago en revisión</span>`;
+          }
+          
+          estadoBlock.innerHTML += `
+            <div style="display:flex; justify-content:space-between; align-items:center; background: white; padding: 0.5rem 0.8rem; border-radius: 8px; border:1px solid rgba(30, 74, 118, 0.08);">
+              <strong style="color:var(--primary-deep); font-size:0.9rem;">${un.display || un.id}:</strong>
+              ${badge}
+            </div>
+          `;
+        });
+      }
+
+      // Llenar el combo dinámico de pago (dashboardPayUnitSelect)
+      const paySelect = document.getElementById('dashboardPayUnitSelect');
+      if (paySelect) {
+        paySelect.innerHTML = "";
+
+        // Contar pendientes (donde pagosEstado es false o vacío, excluyendo 'revision' y true)
+        const pendientes = currentUser.unidades.filter(un => !pagosEstado[un.id]);
+        const totalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+        
+        if (pendientes.length === 0) {
+          paySelect.innerHTML = `<option value="">--- Todos los Apartamentos Solventados ---</option>`;
+        } else {
+          if (pendientes.length > 1) {
+            paySelect.innerHTML += `<option value="todos_juntos">Pagar Todos los Pendientes de una vez ($${(pendientes.length * totalUnitario).toFixed(2)})</option>`;
+          }
+          pendientes.forEach(un => {
+            paySelect.innerHTML += `<option value="${un.id}">${un.display || un.id} ($${totalUnitario.toFixed(2)})</option>`;
+          });
+        }
+
+        // Reset de cargador de archivos
+        uploadedReceiptBase64 = "";
+        const receiptInput = document.getElementById('payReceiptInput');
+        const receiptLabel = document.getElementById('receiptFileName');
+        const receiptPreview = document.getElementById('receiptPreview');
+        const receiptPreviewImg = document.getElementById('receiptPreviewImg');
+
+        if (receiptInput) {
+          receiptInput.value = "";
+          receiptLabel.innerText = "Sin archivo adjunto";
+          receiptLabel.style.color = "var(--accent)";
+          receiptPreview.style.display = "none";
+
+          receiptInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+              if (file.size > 1 * 1024 * 1024) {
+                receiptLabel.innerText = "Error: Excede 1MB";
+                receiptLabel.style.color = "var(--error-color)";
+                receiptInput.value = "";
+                return;
+              }
+              const reader = new FileReader();
+              reader.onload = (event) => {
+                uploadedReceiptBase64 = event.target.result;
+                receiptLabel.innerText = file.name;
+                receiptLabel.style.color = "var(--success-color)";
+                receiptPreviewImg.src = uploadedReceiptBase64;
+                receiptPreview.style.display = "block";
+              };
+              reader.readAsDataURL(file);
+            }
+          };
+        }
+
+        const payBtn = document.getElementById('confirmPayBtn');
+        if (payBtn) {
+          if (pendientes.length === 0) {
+            payBtn.disabled = true;
+            payBtn.style.opacity = '0.6';
+            
+            const enRevision = currentUser.unidades.some(un => pagosEstado[un.id] === 'revision');
+            if (enRevision) {
+              document.getElementById('payFeedback').innerHTML = '<div class="message review" style="background:#e0f2fe; color:#0369a1; border-left:4px solid #0369a1;"><i class="fas fa-info-circle"></i> Sus pagos están registrados y en espera de aprobación por el administrador.</div>';
+            } else {
+              document.getElementById('payFeedback').innerHTML = '<div class="message success">Todas sus unidades registran las cuotas totalmente solventadas para este mes.</div>';
+            }
+          } else {
+            payBtn.disabled = false;
+            payBtn.style.opacity = '1';
+            document.getElementById('payFeedback').innerHTML = '';
+          }
+        }
+      }
+
+      // Ocultar sección de tabla para residentes comunes
+      const seccionTabla = document.getElementById('seccionTablaEdificios');
+      if (seccionTabla) seccionTabla.classList.add('hidden');
+
+      initMetodos();
+    }
+
+    let selectedMethod = 'pagomovil';
+    function initMetodos() {
+      document.querySelectorAll('.method-btn').forEach(btn => {
+        btn.onclick = function() {
+          document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('selected'));
+          this.classList.add('selected');
+          selectedMethod = this.getAttribute('data-method') || 'pagomovil';
+          actualizarInstruccionesPago();
+        };
+      });
+
+      const activeBtn = document.querySelector('.method-btn.selected');
+      if (!activeBtn) {
+        const firstBtn = document.querySelector('.method-btn');
+        if (firstBtn) {
+          firstBtn.classList.add('selected');
+          selectedMethod = firstBtn.getAttribute('data-method') || 'pagomovil';
+        }
+      }
+
+      const payBtn = document.getElementById('confirmPayBtn');
+      if (payBtn) payBtn.onclick = realizarPago;
+
+      actualizarInstruccionesPago();
+    }
+
+    function actualizarInstruccionesPago() {
+      const instructionsText = document.getElementById('paymentInstructionsText');
+      if (!instructionsText) return;
+
+      if (selectedMethod === 'pagomovil') {
+        instructionsText.innerHTML = `
+          <strong>Banco Receptor:</strong> ${configCondominio.pmBanco || 'Banesco'}<br>
+          <strong>Teléfono Pago Móvil:</strong> ${configCondominio.pmTelefono || '0412-1234567'}<br>
+          <strong>RIF Beneficiario:</strong> ${configCondominio.pmRif || 'V-12345678-9'}
+        `;
+      } else if (selectedMethod === 'transferencia') {
+        instructionsText.innerHTML = `
+          <strong>Banco Receptor:</strong> ${configCondominio.transBanco || 'Banesco'}<br>
+          <strong>Número de Cuenta:</strong> ${configCondominio.transCuenta || '0134-0123-45-6789012345'}<br>
+          <strong>RIF Beneficiario:</strong> ${configCondominio.transRif || 'J-12345678-9'}<br>
+          <strong>Titular:</strong> ${configCondominio.transAlias || 'Condominio Los Samanes'}
+        `;
+      } else if (selectedMethod === 'efectivo') {
+        instructionsText.innerHTML = `
+          <strong>Pago en Efectivo ($):</strong><br>
+          Por favor, entregue el efectivo al conserje o administrador en horario de oficina y conserve su recibo.
+        `;
+      } else if (selectedMethod === 'divisas') {
+        instructionsText.innerHTML = `
+          <strong>Zelle / Transferencia Divisas:</strong><br>
+          <strong>Correo Zelle:</strong> pagos@lossamanes.com<br>
+          <strong>Titular:</strong> Administradora Los Samanes C.A.
+        `;
+      }
+    }
+
+    function realizarPago() {
+      if (!currentUser) return;
+      
+      const paySelect = document.getElementById('dashboardPayUnitSelect');
+      if (!paySelect) return;
+      const selection = paySelect.value;
+      
+      if (!selection) return;
+
+      const feedback = document.getElementById('payFeedback');
+
+      // Validar obligatoriedad de comprobante para Pago Móvil y Transferencia
+      if ((selectedMethod === 'pagomovil' || selectedMethod === 'transferencia') && !uploadedReceiptBase64) {
+        if (feedback) {
+          feedback.innerHTML = '<div class="message error" style="background:#fef2f2; color:#b91c1c; border-left:4px solid #b91c1c;"><i class="fas fa-exclamation-triangle"></i> Debe subir una foto o captura del comprobante de pago para utilizar este método.</div>';
+        }
+        return;
+      }
+
+      const receiptInput = document.getElementById('payReceiptInput');
+      const receiptLabel = document.getElementById('receiptFileName');
+      const receiptPreview = document.getElementById('receiptPreview');
+
+      if (selection === 'todos_juntos') {
+        const pendientes = currentUser.unidades.filter(un => !pagosEstado[un.id]);
+        pendientes.forEach(un => {
+          pagosEstado[un.id] = 'revision';
+          if (uploadedReceiptBase64) {
+            comprobantesEstado[un.id] = uploadedReceiptBase64;
+          } else {
+            comprobantesEstado[un.id] = generarComprobanteDigital(un.id, selectedMethod);
+          }
+        });
+        savePagos();
+        saveComprobantes();
+        feedback.innerHTML = '<div class="message review" style="background:#e0f2fe; color:#0369a1; border-left:4px solid #0369a1;"><i class="fas fa-check-double"></i> ¡Carga Exitosa! Los pagos han sido registrados y enviados para revisión del administrador. Redirigiendo a factura...</div>';
+      } else {
+        if (pagosEstado[selection]) return;
+        pagosEstado[selection] = 'revision';
+        if (uploadedReceiptBase64) {
+          comprobantesEstado[selection] = uploadedReceiptBase64;
+        } else {
+          comprobantesEstado[selection] = generarComprobanteDigital(selection, selectedMethod);
+        }
+        savePagos();
+        saveComprobantes();
+        feedback.innerHTML = `<div class="message review" style="background:#e0f2fe; color:#0369a1; border-left:4px solid #0369a1;"><i class="fas fa-check-double"></i> ¡Pago Procesado con éxito! Se ha cargado la cuota y enviado a revisión. Redirigiendo a factura...</div>`;
+      }
+
+      // Limpiar cargadores
+      uploadedReceiptBase64 = "";
+      if (receiptInput) {
+        receiptInput.value = "";
+        receiptLabel.innerText = "Sin archivo adjunto";
+        receiptLabel.style.color = "var(--accent)";
+        receiptPreview.style.display = "none";
+      }
+
+      actualizarDashboard();
+
+      // Redirigir al usuario a su factura después de 1.5 segundos
+      setTimeout(() => {
+        switchView('facturaView');
+      }, 1500);
+    }
+
+    function generarComprobanteDigital(aptoId, metodo) {
+      const refNum = Math.floor(10000000 + Math.random() * 90000000);
+      const date = new Date().toLocaleString();
+      const total = (configCondominio.cuotaBase + configCondominio.fondoReserva).toFixed(2);
+      const propietario = currentUser ? `${currentUser.nombre} ${currentUser.apellido}` : 'Residente';
+      const cedula = currentUser ? `V-${currentUser.cedula}` : 'V-00000000';
+      
+      return `
+        <div style="background: #f0fdf4; border: 2px dashed #bbf7d0; border-radius: 16px; padding: 1.5rem; text-align: left; font-family: monospace; color: #166534; box-shadow: inset 0 0 10px rgba(22,101,52,0.05); max-width: 100%;">
+          <div style="text-align: center; margin-bottom: 1rem; border-bottom: 1px dashed #bbf7d0; padding-bottom: 0.5rem;">
+            <h4 style="margin: 0; font-size: 1.2rem; font-weight: bold; color: #14532d;"><i class="fas fa-check-circle"></i> TRANSACCIÓN EXITOSA</h4>
+            <span style="font-size: 0.8rem; color: #166534;">Residencia Los Samanes</span>
+          </div>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>Apartamento:</strong> ${aptoId}</p>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>Propietario:</strong> ${propietario}</p>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>Cédula:</strong> ${cedula}</p>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>Canal Utilizado:</strong> ${metodo.toUpperCase()}</p>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>N° Referencia:</strong> #REF-${refNum}</p>
+          <p style="margin: 0.25rem 0; font-size: 0.85rem;"><strong>Fecha / Hora:</strong> ${date}</p>
+          <div style="margin-top: 1rem; border-top: 1px dashed #bbf7d0; padding-top: 0.5rem; text-align: right;">
+            <p style="margin: 0; font-size: 0.9rem;"><strong>TOTAL LIQUIDADO:</strong></p>
+            <h3 style="margin: 0; font-size: 1.4rem; color: #14532d;">$${total}</h3>
+          </div>
+          <div style="text-align: center; margin-top: 1rem; font-size: 0.75rem; color: #15803d; border-top: 1px solid rgba(22,101,52,0.1); padding-top: 0.5rem;">
+            <i class="fas fa-shield-alt"></i> Comprobante generado por sistema autogestionado.
+          </div>
+        </div>
+      `;
+    }
+
+    function cargarUsuariosAdmin() {
+      return fetch('usuarios_admin.php?action=list')
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            usuariosRegistrados = data.usuarios || [];
+            // Sincronizar también occupiedUnits con el estado de la base de datos
+            occupiedUnits = [];
+            usuariosRegistrados.forEach(u => {
+              if (u.unidades && Array.isArray(u.unidades)) {
+                u.unidades.forEach(un => occupiedUnits.push(un.id));
+              }
+            });
+          }
+        })
+        .catch(err => console.error("Error al cargar usuarios de administración:", err));
+    }
+
+    // ================== PANEL DE CONTROL DEL ADMINISTRADOR (ADMIN DASHBOARD) ==================
+    function actualizarAdminDashboard() {
+      if (!currentUser || currentUser.rol !== 'admin') return;
+
+      cargarUsuariosAdmin().then(() => {
+        const totalResidentes = usuariosRegistrados.length;
+        const solventesCount = Object.values(pagosEstado).filter(v => v === true).length;
+        const tasaSolvencia = todasUnidades.length > 0 ? ((solventesCount / todasUnidades.length) * 100).toFixed(1) : 0;
+        
+        const precioTotalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+        const totalRecaudado = solventesCount * precioTotalUnitario;
+
+        const recaudadoEl = document.getElementById('admRecaudadoVal');
+        const solvenciaEl = document.getElementById('admSolvenciaVal');
+        const propietariosEl = document.getElementById('admPropietariosVal');
+
+        if (recaudadoEl) recaudadoEl.innerText = `$${totalRecaudado.toFixed(2)}`;
+        if (solvenciaEl) solvenciaEl.innerText = `${tasaSolvencia}%`;
+        if (propietariosEl) propietariosEl.innerText = totalResidentes;
+
+        const cuotaBaseInput = document.getElementById('admCuotaBase');
+        const fondoReservaInput = document.getElementById('admFondoReserva');
+        const pmTelefonoInput = document.getElementById('admPmTelefono');
+        const pmRifInput = document.getElementById('admPmRif');
+        const pmBancoInput = document.getElementById('admPmBanco');
+        const transAliasInput = document.getElementById('admTransAlias');
+        const transCuentaInput = document.getElementById('admTransCuenta');
+        const transRifInput = document.getElementById('admTransRif');
+        const transBancoInput = document.getElementById('admTransBanco');
+
+        if (cuotaBaseInput) cuotaBaseInput.value = configCondominio.cuotaBase;
+        if (fondoReservaInput) fondoReservaInput.value = configCondominio.fondoReserva;
+        if (pmTelefonoInput) pmTelefonoInput.value = configCondominio.pmTelefono || '';
+        if (pmRifInput) pmRifInput.value = configCondominio.pmRif || '';
+        if (pmBancoInput) pmBancoInput.value = configCondominio.pmBanco || '';
+        if (transAliasInput) transAliasInput.value = configCondominio.transAlias || '';
+        if (transCuentaInput) transCuentaInput.value = configCondominio.transCuenta || '';
+        if (transRifInput) transRifInput.value = configCondominio.transRif || '';
+        if (transBancoInput) transBancoInput.value = configCondominio.transBanco || '';
+
+        const ratesForm = document.getElementById('adminRatesForm');
+        if (ratesForm) {
+          ratesForm.onsubmit = (e) => {
+            e.preventDefault();
+            configCondominio.cuotaBase = parseFloat(document.getElementById('admCuotaBase').value);
+            configCondominio.fondoReserva = parseFloat(document.getElementById('admFondoReserva').value);
+            configCondominio.pmTelefono = document.getElementById('admPmTelefono').value.trim();
+            configCondominio.pmRif = document.getElementById('admPmRif').value.trim();
+            configCondominio.pmBanco = document.getElementById('admPmBanco').value.trim();
+            configCondominio.transAlias = document.getElementById('admTransAlias').value.trim();
+            configCondominio.transCuenta = document.getElementById('admTransCuenta').value.trim();
+            configCondominio.transRif = document.getElementById('admTransRif').value.trim();
+            configCondominio.transBanco = document.getElementById('admTransBanco').value.trim();
+            saveConfig();
+
+            const ratesMsg = document.getElementById('adminRatesMsg');
+            if (ratesMsg) {
+              ratesMsg.innerHTML = '<div class="message success">Configuración de cobro y cuentas bancarias actualizada.</div>';
+              setTimeout(() => { ratesMsg.innerHTML = ''; }, 3000);
+            }
+            actualizarAdminDashboard();
+          };
+        }
+
+        renderizarCensoResidentes();
+        renderizarTablaManualOverride();
+        actualizarComboPeriodosHistorial();
+        renderizarHistorialPagos();
+
+        // Botón de Cierre de Mes (Reiniciar todo con modal personalizado)
+        const cierreMesBtn = document.getElementById('btnAdminCierreMes');
+        if (cierreMesBtn) {
+          cierreMesBtn.onclick = () => {
+            mostrarConfirmacion(
+              "ATENCIÓN: ¿Está seguro de que desea cerrar el periodo actual? Esto archivará el estatus del mes en el historial, reiniciará la solvencia de todas las unidades y borrará los comprobantes de pago cargados en este ciclo.",
+              (confirmado) => {
+                if (confirmado) {
+                  // Archivar el mes en el historial
+                  const dateNow = new Date();
+                  const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+                  const nombreMes = meses[dateNow.getMonth()] + " " + dateNow.getFullYear();
+
+                  let historialPagos = JSON.parse(localStorage.getItem('condominio_pagos_historial')) || obtenerHistorialDemo();
+                  historialPagos[nombreMes] = JSON.parse(JSON.stringify(pagosEstado));
+                  localStorage.setItem('condominio_pagos_historial', JSON.stringify(historialPagos));
+
+                  // Resetear mes actual
+                  todasUnidades.forEach(u => pagosEstado[u.id] = false);
+                  comprobantesEstado = {}; // Limpia todos los comprobantes
+                  savePagos();
+                  saveComprobantes();
+                  actualizarAdminDashboard();
+                  mostrarMensajeInformativo(`Borrón y cuenta nueva completado. Se ha archivado ${nombreMes} en el historial e iniciado el nuevo periodo de facturación mensual.`);
+                }
+              }
+            );
+          };
+        }
+
+        const logoutAdminBtn = document.getElementById('logoutBtnAdmin');
+        if (logoutAdminBtn) {
+          logoutAdminBtn.onclick = () => {
+            currentUser = null;
+            switchView('publicView');
+          };
+        }
+      });
+    }
+
+    function renderizarCensoResidentes() {
+      const tbody = document.getElementById('adminResidentesBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (usuariosRegistrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#5a6874;">No existen residentes registrados en el sistema.</td></tr>';
+        return;
+      }
+
+      usuariosRegistrados.forEach((user, index) => {
+        let listaUnidades = "";
+        if (user.unidadesDisplay && Array.isArray(user.unidadesDisplay)) {
+          listaUnidades = user.unidadesDisplay.join(', ');
+        } else if (user.unidades && Array.isArray(user.unidades)) {
+          listaUnidades = user.unidades.map(un => un.display || un.id).join(', ');
+        } else {
+          listaUnidades = user.unidadId || "N/A";
+        }
+        
+        tbody.innerHTML += `
+          <tr>
+            <td>
+              <strong>${user.nombre} ${user.apellido}</strong><br>
+              <span style="font-size:0.75rem; color:#5a6874;">Usuario: ${user.username}</span>
+            </td>
+            <td>
+              V-${user.cedula}<br>
+              <span style="font-size:0.75rem; color:#5a6874;">${user.telefono || 'N/A'}</span>
+            </td>
+            <td style="font-size:0.85rem; font-weight:600; color:var(--primary-deep);">${listaUnidades}</td>
+            <td>
+              <button class="btn-primary" style="background:var(--error-color); padding: 5px 12px; font-size:0.85rem;" onclick="eliminarResidenteAdmin(${index})" title="Eliminar propietario y liberar unidades"><i class="fas fa-trash"></i> Eliminar</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    window.eliminarResidenteAdmin = (index) => {
+      const user = usuariosRegistrados[index];
+      if (!user) return;
+      mostrarConfirmacion(
+        `¿Está seguro de que desea eliminar permanentemente la cuenta de ${user.nombre} ${user.apellido}? Los apartamentos asignados se liberarán de forma inmediata en el censo.`,
+        (confirmado) => {
+          if (confirmado) {
+            fetch('usuarios_admin.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                action: 'delete',
+                cedula: user.cedula
+              })
+            })
+            .then(response => response.json())
+            .then(data => {
+              if (data.ok) {
+                actualizarAdminDashboard();
+                mostrarMensajeInformativo(data.msg || "Cuenta de propietario removida con éxito.");
+              } else {
+                mostrarMensajeInformativo("Error al eliminar: " + data.msg);
+              }
+            })
+            .catch(err => {
+              console.error(err);
+              mostrarMensajeInformativo("Error de conexión al eliminar.");
+            });
+          }
+        }
+      );
+    };
+
+    function renderizarTablaManualOverride() {
+      const tbody = document.getElementById('adminOverrideTablaBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      todasUnidades.forEach(u => {
+        const solv = pagosEstado[u.id];
+        const comprobante = comprobantesEstado[u.id];
+        
+        let compButton = `<span class="status-badge" style="background:#e2e8f0; color:#64748b; font-size:0.8rem;"><i class="fas fa-times-circle"></i> Ninguno</span>`;
+        
+        if (comprobante) {
+          compButton = `
+            <button class="btn-primary" style="padding: 4px 12px; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px;" onclick="event.stopPropagation(); abrirComprobante('${u.id}')">
+              <i class="fas fa-eye"></i> Ver Recibo
+            </button>
+          `;
+        }
+
+        let statusBadge = `<span class="status-badge pending"><i class="fas fa-times-circle"></i> Pendiente</span>`;
+        if (solv === true) {
+          statusBadge = `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Solventado</span>`;
+        } else if (solv === 'revision') {
+          statusBadge = `<span class="status-badge review"><i class="fas fa-hourglass-half"></i> Por Aprobar</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${u.display.split(' - ')[0]}</strong></td>
+            <td>${u.display.includes('PH') || u.display.includes('Penthouse') ? u.display : 'Depto ' + u.depto}</td>
+            <td class="cursor-pointer" onclick="togglePagoManual('${u.id}')">
+              ${statusBadge}
+            </td>
+            <td>${compButton}</td>
+          </tr>
+        `;
+      });
+    }
+
+    window.togglePagoManual = (idApto) => {
+      const current = pagosEstado[idApto];
+      if (current === 'revision') {
+        pagosEstado[idApto] = true; // Aprobar pago del residente
+        // Conservamos su comprobante intacto
+      } else if (current === true) {
+        pagosEstado[idApto] = false; // Invalidar / Poner pendiente
+        delete comprobantesEstado[idApto]; // Limpiar comprobante
+      } else {
+        pagosEstado[idApto] = true; // Solventar manualmente
+        comprobantesEstado[idApto] = generarComprobanteDigital(idApto, "manual_administración");
+      }
+      savePagos();
+      saveComprobantes();
+      actualizarAdminDashboard();
+    };
+
+    window.abrirComprobante = (idApto) => {
+      const modal = document.getElementById('receiptModal');
+      const title = document.getElementById('modalAptoTitle');
+      const content = document.getElementById('modalReceiptContent');
+      const comp = comprobantesEstado[idApto];
+
+      if (title) title.innerText = idApto;
+      if (content) {
+        content.innerHTML = "";
+
+        if (comp) {
+          if (comp.startsWith("data:image")) {
+            content.innerHTML = `
+              <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--primary-deep); font-weight:600;">
+                <i class="fas fa-image"></i> Captura de Pantalla subida por el residente:
+              </div>
+              <img src="${comp}" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid var(--primary-soft);">
+            `;
+          } else {
+            content.innerHTML = comp;
+          }
+          if (modal) modal.classList.remove('hidden');
+        }
+      }
+    };
+
+    window.cerrarReceiptModal = () => {
+      const modal = document.getElementById('receiptModal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    // --- Funciones para el Historial de Meses Pasados ---
+    function buscarPropietarioDeUnidad(unidadId) {
+      const usuario = usuariosRegistrados.find(u => 
+        u.unidades && u.unidades.some(un => un.id === unidadId)
+      );
+      if (usuario) {
+        return {
+          nombre: usuario.nombre + " " + usuario.apellido,
+          cedula: usuario.cedula
+        };
+      }
+      return {
+        nombre: "Sin Registrar",
+        cedula: "-"
+      };
+    }
+
+    function renderizarHistorialPagos() {
+      const selectMonth = document.getElementById('adminHistoryMonthSelect');
+      const tbody = document.getElementById('adminHistoryTablaBody');
+      if (!selectMonth || !tbody) return;
+
+      const selectedPeriod = selectMonth.value;
+      tbody.innerHTML = '';
+
+      const historialPagos = JSON.parse(localStorage.getItem('condominio_pagos_historial')) || obtenerHistorialDemo();
+
+      if (!selectedPeriod || !historialPagos[selectedPeriod]) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-gray);">No hay registros históricos para este periodo.</td></tr>`;
+        return;
+      }
+
+      const mesPagos = historialPagos[selectedPeriod];
+      const precioTotalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+
+      todasUnidades.forEach(u => {
+        const prop = buscarPropietarioDeUnidad(u.id);
+        const solv = mesPagos[u.id];
+
+        let statusBadge = `<span class="status-badge pending"><i class="fas fa-times-circle"></i> Pendiente</span>`;
+        if (solv === true) {
+          statusBadge = `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Solventado</span>`;
+        } else if (solv === 'revision') {
+          statusBadge = `<span class="status-badge review"><i class="fas fa-hourglass-half"></i> Por Aprobar</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${u.display}</strong></td>
+            <td>${prop.cedula}</td>
+            <td>${prop.nombre}</td>
+            <td style="font-weight: 600;">$${precioTotalUnitario.toFixed(2)}</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function actualizarComboPeriodosHistorial() {
+      const selectMonth = document.getElementById('adminHistoryMonthSelect');
+      if (!selectMonth) return;
+
+      const historialPagos = JSON.parse(localStorage.getItem('condominio_pagos_historial')) || obtenerHistorialDemo();
+      
+      if (!localStorage.getItem('condominio_pagos_historial')) {
+        localStorage.setItem('condominio_pagos_historial', JSON.stringify(historialPagos));
+      }
+
+      const periods = Object.keys(historialPagos);
+      const prevVal = selectMonth.value;
+      selectMonth.innerHTML = '';
+      
+      if (periods.length === 0) {
+        selectMonth.innerHTML = '<option value="">Sin historial</option>';
+        return;
+      }
+
+      periods.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p;
+        option.innerText = p;
+        selectMonth.appendChild(option);
+      });
+
+      if (prevVal && periods.includes(prevVal)) {
+        selectMonth.value = prevVal;
+      } else {
+        selectMonth.value = periods[periods.length - 1];
+      }
+    }
+
+    function obtenerHistorialDemo() {
+      const mesesPasados = ["Marzo 2026", "Abril 2026", "Mayo 2026"];
+      const demo = {};
+      
+      mesesPasados.forEach((mes, idx) => {
+        demo[mes] = {};
+        todasUnidades.forEach(u => {
+          const charCodeSum = u.id.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0);
+          const seed = charCodeSum + idx;
+          demo[mes][u.id] = (seed % 10) < 8; // ~80% solventes
+        });
+      });
+      
+      return demo;
+    }
+
+    window.imprimirTablaHistorial = () => {
+      const selectMonth = document.getElementById('adminHistoryMonthSelect');
+      if (!selectMonth) return;
+      const period = selectMonth.value;
+      if (!period) return;
+      
+      const tablaHTML = document.getElementById('historyTablePrintArea').outerHTML;
+      
+      const ventanaImpresion = window.open('', '', 'height=600,width=800');
+      ventanaImpresion.document.write('<html><head><title>Historial de Cuotas - ' + period + '</title>');
+      ventanaImpresion.document.write('<style>');
+      ventanaImpresion.document.write('body { font-family: sans-serif; padding: 20px; color: #333; }');
+      ventanaImpresion.document.write('h2 { color: #0a2f44; border-bottom: 2px solid #0a2f44; padding-bottom: 8px; }');
+      ventanaImpresion.document.write('table { width: 100%; border-collapse: collapse; margin-top: 20px; }');
+      ventanaImpresion.document.write('th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }');
+      ventanaImpresion.document.write('th { background-color: #f2f2f2; font-weight: bold; }');
+      ventanaImpresion.document.write('.status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }');
+      ventanaImpresion.document.write('.status-badge.paid { background-color: #d1e7dd; color: #0f5132; }');
+      ventanaImpresion.document.write('.status-badge.pending { background-color: #f8d7da; color: #842029; }');
+      ventanaImpresion.document.write('.status-badge.review { background-color: #fff3cd; color: #664d03; }');
+      ventanaImpresion.document.write('</style></head><body>');
+      ventanaImpresion.document.write('<h2>Historial de Cuotas de Condominio - Residencias Los Samanes</h2>');
+      ventanaImpresion.document.write('<p><strong>Periodo Consultado:</strong> ' + period + '</p>');
+      ventanaImpresion.document.write(tablaHTML);
+      ventanaImpresion.document.write('</body></html>');
+      ventanaImpresion.document.close();
+      ventanaImpresion.focus();
+      setTimeout(() => {
+        ventanaImpresion.print();
+        ventanaImpresion.close();
+      }, 500);
+    };
+
+    window.descargarTablaHistorialCSV = () => {
+      const selectMonth = document.getElementById('adminHistoryMonthSelect');
+      if (!selectMonth) return;
+      const period = selectMonth.value;
+      if (!period) return;
+
+      const historialPagos = JSON.parse(localStorage.getItem('condominio_pagos_historial')) || obtenerHistorialDemo();
+      const mesPagos = historialPagos[period];
+      if (!mesPagos) return;
+
+      const precioTotalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+      
+      let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+      csvContent += "Apartamento,Cedula Propietario,Propietario,Monto Cuota ($),Estatus de Pago\n";
+
+      todasUnidades.forEach(u => {
+        const prop = buscarPropietarioDeUnidad(u.id);
+        const solv = mesPagos[u.id];
+        let status = "Pendiente";
+        if (solv === true) status = "Solventado";
+        else if (solv === 'revision') status = "Por Aprobar";
+
+        const line = `"${u.display}","${prop.cedula}","${prop.nombre}","${precioTotalUnitario.toFixed(2)}","${status}"`;
+        csvContent += line + "\n";
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Historial_Cuotas_Los_Samanes_${period.replace(' ', '_')}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    // ================== SISTEMA MODAL DE ALERTAS Y CONFIRMACIÓN PERSONALIZADO ==================
+    function mostrarConfirmacion(mensaje, callback) {
+      const modal = document.getElementById('confirmModal');
+      const textEl = document.getElementById('confirmModalText');
+      const cancelBtn = document.getElementById('confirmModalCancelBtn');
+      const confirmBtn = document.getElementById('confirmModalConfirmBtn');
+      
+      if (!modal || !textEl || !cancelBtn || !confirmBtn) return;
+
+      textEl.innerText = mensaje;
+      modal.classList.remove('hidden');
+      cancelBtn.classList.remove('hidden');
+      confirmBtn.innerText = "Confirmar";
+      confirmBtn.style.background = "var(--error-color)";
+      
+      confirmBtn.onclick = () => {
+        modal.classList.add('hidden');
+        callback(true);
+      };
+      
+      cancelBtn.onclick = () => {
+        modal.classList.add('hidden');
+        callback(false);
+      };
+    }
+
+    function mostrarMensajeInformativo(mensaje) {
+      const modal = document.getElementById('confirmModal');
+      const textEl = document.getElementById('confirmModalText');
+      const cancelBtn = document.getElementById('confirmModalCancelBtn');
+      const confirmBtn = document.getElementById('confirmModalConfirmBtn');
+      
+      if (!modal || !textEl || !cancelBtn || !confirmBtn) return;
+
+      textEl.innerText = mensaje;
+      modal.classList.remove('hidden');
+      cancelBtn.classList.add('hidden');
+      confirmBtn.innerText = "Entendido";
+      confirmBtn.style.background = "var(--primary)";
+      
+      confirmBtn.onclick = () => {
+        modal.classList.add('hidden');
+      };
+    }
+
+    // ================== CARTELERA DE PAGOS PÚBLICA (FACTURACIÓN) ==================
+    function renderizarCarteleraPublica() {
+      const div = document.getElementById('invoiceDynamic');
+      if (!div) return;
+      const totalUnitario = configCondominio.cuotaBase + configCondominio.fondoReserva;
+      const solventesCount = Object.values(pagosEstado).filter(v => v === true).length;
+      const totalRecaudado = solventesCount * totalUnitario;
+
+      div.innerHTML = `
+        <div class="invoice-header">
+          <div>
+            <h2 style="font-size: 1.6rem;"><i class="fas fa-landmark"></i> Residencia Los Samanes</h2>
+            <p style="opacity: 0.9; font-size: 0.9rem;">Cartelera Pública de Control Financiero</p>
+          </div>
+          <div style="text-align: right;">
+            <h4 style="font-size:1.1rem;">Periodo de Cobro Activo</h4>
+            <p style="opacity: 0.9; font-size:0.85rem;">Monto Mensual por Unidad: $${totalUnitario.toFixed(2)}</p>
+          </div>
+        </div>
+        
+        <div class="invoice-body" style="background: white;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background:#f0f5fa; padding:12px; border-radius:12px; border:1px solid var(--primary-soft);">
+              <h5 style="color:#5a6874; font-size:0.75rem; text-transform:uppercase;">Cuota Base</h5>
+              <p style="font-size:1.3rem; font-weight:700; color:var(--primary-deep);">$${configCondominio.cuotaBase.toFixed(2)}</p>
+            </div>
+            <div style="background:#f0f5fa; padding:12px; border-radius:12px; border:1px solid var(--primary-soft);">
+              <h5 style="color:#5a6874; font-size:0.75rem; text-transform:uppercase;">Fondo de Reserva Colectivo</h5>
+              <p style="font-size:1.3rem; font-weight:700; color:var(--primary-deep);">$${configCondominio.fondoReserva.toFixed(2)}</p>
+            </div>
+            <div style="background:#e8f8f0; padding:12px; border-radius:12px; border:1px solid #bbf7d0;">
+              <h5 style="color:#166534; font-size:0.75rem; text-transform:uppercase;">Recaudación del mes</h5>
+              <p style="font-size:1.3rem; font-weight:700; color:#166534;">$${totalRecaudado.toFixed(2)}</p>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom: 0.75rem; color: var(--primary-deep);"><i class="fas fa-list-ol"></i> Solvencia Detallada</h3>
+          <div class="table-wrapper" style="max-height: 450px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estructura</th>
+                  <th>Apartamento</th>
+                  <th>Estado de Cuenta</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${todasUnidades.map(u => {
+                  const pagado = pagosEstado[u.id];
+                  let statusBadge = `<span class="status-badge pending"><i class="fas fa-clock"></i> Pendiente</span>`;
+                  if (pagado === true) {
+                    statusBadge = `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Solvente</span>`;
+                  } else if (pagado === 'revision') {
+                    statusBadge = `<span class="status-badge review"><i class="fas fa-hourglass-half"></i> En revisión</span>`;
+                  }
+                  return `
+                    <tr>
+                      <td><strong>${u.display.split(' - ')[0]}</strong></td>
+                      <td>${u.display.includes('PH') || u.display.includes('Penthouse') ? u.display : 'Depto ' + u.depto}</td>
+                      <td>
+                        ${statusBadge}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarFacturaDinamica() {
+      const invContainer = document.getElementById('invoiceDynamic');
+      if (!invContainer) return;
+
+      const dateNow = new Date();
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const mesActual = meses[dateNow.getMonth()];
+
+      let descUnidades = "Ninguna (Vista pública)";
+      let multFacturas = 1;
+
+      if (currentUser) {
+        if (currentUser.unidades && currentUser.unidades.length > 0) {
+          descUnidades = currentUser.unidades.map(un => un.display || un.id).join(", ");
+          multFacturas = currentUser.unidades.length;
+        } else if (currentUser.displayUnidad) {
+          descUnidades = currentUser.displayUnidad;
+        }
+      }
+
+      const totalBase = configCondominio.cuotaBase * multFacturas;
+      const totalReserva = configCondominio.fondoReserva * multFacturas;
+      const totalGeneral = totalBase + totalReserva;
+
+      invContainer.innerHTML = `
+        <div class="invoice-header">
+          <div>
+            <h2 style="font-size: 1.6rem;"><i class="fas fa-receipt"></i> FACTURA DE CONDOMINIO</h2>
+            <p style="opacity: 0.9;">Residencia Los Samanes C.A.</p>
+            <p style="opacity: 0.8; font-size: 0.88rem;">RIF: J-40821932-1</p>
+          </div>
+          <div style="text-align: right;">
+            <p><strong>Factura N°:</strong> #SAM-2026-${Math.floor(1000 + Math.random() * 9000)}</p>
+            <p><strong>Emisión:</strong> ${dateNow.getDate()} de ${mesActual} de ${dateNow.getFullYear()}</p>
+          </div>
+        </div>
+        <div class="invoice-body">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; border-bottom: 1.5px solid var(--primary-soft); padding-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <p style="text-transform: uppercase; font-size: 0.8rem; color: var(--text-gray); font-weight: 700;">Facturado a:</p>
+              <p style="font-weight: 700; font-size: 1.05rem; color: var(--primary-deep);">${currentUser ? currentUser.nombre + ' ' + currentUser.apellido : 'Propietario Invitado'}</p>
+              <p>${currentUser ? 'C.I. ' + currentUser.cedula : 'Sin Cédula Registrada'}</p>
+              <p>Unidad(es) Habitacional(es): <strong>${descUnidades}</strong></p>
+              ${multFacturas > 1 ? `<p style="color:var(--primary); font-size:0.85rem; font-weight:700;"><i class="fas fa-info-circle"></i> Liquidando un total de ${multFacturas} apartamentos.</p>` : ''}
+            </div>
+            <div style="max-width: 300px;">
+              <p style="text-transform: uppercase; font-size: 0.8rem; color: var(--text-gray); font-weight: 700;">Concepto General:</p>
+              <p>Mantenimiento ordinario mensual de áreas comunes, ascensores, sistemas de bombeo de agua e iluminación perimetral.</p>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--primary-deep);">
+                <th style="background: transparent; padding: 0.5rem; width: 60%; color: var(--primary-deep);">Descripción</th>
+                <th style="background: transparent; padding: 0.5rem; text-align: right; color: var(--primary-deep);">Monto ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--primary-soft);">Cuota de Condominio Básica (${multFacturas} Unidad${multFacturas > 1 ? 'es' : ''})</td>
+                <td style="padding: 0.75rem 0.5rem; text-align: right; border-bottom: 1px solid var(--primary-soft); font-weight: 600;">$${totalBase.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--primary-soft);">Fondo de Reserva Colectivo</td>
+                <td style="padding: 0.75rem 0.5rem; text-align: right; border-bottom: 1px solid var(--primary-soft); font-weight: 600;">$${totalReserva.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <div style="min-width: 220px; text-align: right;">
+              <p style="font-size: 0.95rem; margin-bottom: 0.4rem;">Subtotal: <strong>$${totalGeneral.toFixed(2)}</strong></p>
+              <p style="font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--success-color);">I.V.A. Exento (0%): <strong>$0.00</strong></p>
+              <div style="border-top: 2px solid var(--primary-deep); padding-top: 0.5rem; margin-top: 0.5rem;">
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary-deep);">Total General: $${totalGeneral.toFixed(2)}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top: 2.5rem; padding: 1rem; background: var(--primary-light); border-radius: 12px; font-size: 0.85rem; color: var(--primary-deep);">
+            <i class="fas fa-info-circle"></i> <strong>Nota Informativa:</strong> Esta factura es de control administrativo interno y no representa un título valor ejecutable de forma externa.
+          </div>
+          
+          <div class="no-print" style="margin-top: 2rem; display: flex; gap: 12px;">
+            <button onclick="window.print()" class="btn-primary" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent);"><i class="fas fa-print"></i> Imprimir Factura</button>
+            <button onclick="switchView('authDashboardView')" class="btn-outline" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--primary); border-color: var(--primary);"><i class="fas fa-arrow-left"></i> Volver al Panel</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarTabla() {
+      // Función deprecada / mantenida para compatibilidad interna si se llama
+      const tbody = document.getElementById('tablaBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      todasUnidades.forEach(u => {
+        const pagado = pagosEstado[u.id];
+        let statusBadge = `<span class="status-badge pending"><i class="fas fa-hourglass-half"></i> Pendiente</span>`;
+        if (pagado === true) {
+          statusBadge = `<span class="status-badge paid"><i class="fas fa-check-circle"></i> Cancelado</span>`;
+        } else if (pagado === 'revision') {
+          statusBadge = `<span class="status-badge review"><i class="fas fa-hourglass-half"></i> En revisión</span>`;
+        }
+        tbody.innerHTML += `<tr><td><strong>${u.piso === 'PH' ? 'PH' : 'Piso ' + u.piso}</strong></td><td>${u.display.includes('Penthouse') ? u.display : 'Depto ' + u.depto}</td><td>${statusBadge}</td></tr>`;
+      });
+      const totalUnidades = todasUnidades.length;
+      const canceladas = Object.values(pagosEstado).filter(v => v === true).length;
+      const resumen = document.getElementById('statsResumen');
+      if (resumen) {
+        resumen.innerHTML = `<i class="fas fa-chart-pie" style="color: var(--primary);"></i> Balance General del Mes: <strong>${canceladas}</strong> canceladas de un total de <strong>${totalUnidades}</strong> unidades habitacionales en el edificio.`;
+      }
+    }
+
+    // Inicializar base de datos
+    initData();
+
+    // Eventos generales delegados
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.id === 'logoutBtnDashboard') {
+        currentUser = null;
+        switchView('publicView');
+      }
+      if (e.target && e.target.id === 'homeBtnPublic') {
+        switchView('publicView');
+      }
+      if (e.target && e.target.id === 'verFacturaBtn') {
+        switchView('facturaView');
+      }
+    });
+
+  </script>
+</body>
+</html>
